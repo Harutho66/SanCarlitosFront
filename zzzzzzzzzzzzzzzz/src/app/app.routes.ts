@@ -1,0 +1,37 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+
+  {
+    path: 'mascotas',
+    loadComponent: () => import(
+      './feactures/mascotas/pages/mascotas-list/mascotas-list'
+    ).then(m => m.MascotasList)
+  },
+
+    {
+    path: '',
+    redirectTo: 'mascotas',
+    pathMatch: 'full'
+  },
+
+  {
+    path: '**',
+    redirectTo: 'mascotas'
+  },
+
+  {
+    path: 'propietarios',
+    loadComponent: () => import(
+      './feactures/propietarios/pages/propietarios-list/propietarios-list'
+    ).then(p => p.PropietariosList)
+  },
+
+  {
+    path: 'veterinarios',
+    loadComponent: () => import(
+      './feactures/veterinarios/pages/veterianarios-list/veterianarios-list'
+    ).then(v => v.VeterinariosList)
+  },
+];
+
