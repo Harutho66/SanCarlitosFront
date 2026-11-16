@@ -25,8 +25,8 @@ import { Veterinario } from '../../models/veterinario';
     MatCardModule,
     MatSnackBarModule
   ],
-  templateUrl: './veterinarios-list.html',
-  styleUrl: './veterinarios-list.css',
+  templateUrl: './veterianarios-list.html',
+  styleUrl: './veterianarios-list.css',
 })
 export class VeterinariosList {
 
