@@ -3,7 +3,6 @@ import { inject, Service } from '@angular/core';
 import { environment } from '../../../../environments/environmen';
 import { Observable } from 'rxjs';
 import { Mascota } from '../models/mascota';
-import { MascotasList } from '../pages/mascotas-list/mascotas-list';
 import { MascotaCreate } from '../models/mascota-create';
 
 @Service()

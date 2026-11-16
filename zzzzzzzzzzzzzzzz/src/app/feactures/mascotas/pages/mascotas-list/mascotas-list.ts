@@ -1,40 +1,45 @@
-import { Component, inject } from '@angular/core';
-import {MatTableModule} from '@angular/material/table';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { MatCardModule } from '@angular/material/card';
-
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { MascotasService } from '../../services/mascotas';
+import { MatTooltipModule } from '@angular/material/tooltip';
+
 import { Mascota } from '../../models/mascota';
+import { MascotaForm } from '../../pages/mascota-form/mascota-form';
+import { ConfirmarDialog } from '../../pages/confirmar-dialog/confirmar-dialog';
+import { MascotasService } from '../../services/mascotas';
 
 @Component({
   selector: 'app-mascotas-list',
+  standalone: true,
   imports: [
-    ReactiveFormsModule,
+    CommonModule,
+    MatDialogModule,
     MatTableModule,
     MatButtonModule,
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatSelectModule,
-    MatCardModule,
-    MatSnackBarModule
+    MatPaginatorModule,
+    MatSortModule,
+    MatSnackBarModule,
+    MatTooltipModule
   ],
   templateUrl: './mascotas-list.html',
-  styleUrl: './mascotas-list.css',
+  styleUrl: './mascotas-list.css'
 })
-export class MascotasList {
+export class MascotasList implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private servicio = inject(MascotasService);
+  private mascotaService = inject(MascotasService);
+  private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
-
-  mascotas: Mascota[] = [];
 
   columnas: string[] = [
     'id',
@@ -42,68 +47,129 @@ export class MascotasList {
     'especie',
     'raza',
     'sexo',
+    'fechaNacimiento',
     'propietarioId',
     'acciones'
   ];
 
-  mostrarFormulario: boolean = false;
-  editando: boolean = false;
-  mascotaId: number | null = null;
-  cargando: boolean = false;
+  dataSource = new MatTableDataSource<Mascota>([]);
 
   ngOnInit(): void {
-    this.listarMascotas();
-  }
-// LISTAR
-  listarMascotas(): void {
-    this.cargando = true;
-    this.servicio.listar().subscribe({
-      next: (r) => {
-        this.mascotas = r;
-        console.log(r)
-        this.cargando = false;
-      },
-      error: (error) => {
-        console.error(error);
-        this.cargando = false;
-        this.mostrarMensaje('Error al cargar las mascotas');
-      }
-    });
+    this.listar();
   }
 
-  // ELIMINAR
-eliminar(mascota: Mascota): void {
+  listar(): void {
 
-  const confirmar = window.confirm(
-    `¿Estás seguro de eliminar a ${mascota.nombre}?`
-  );
-
-  if (confirmar) {
-
-    this.servicio.eliminar(mascota.id).subscribe({
-      next: () => {
-        this.mostrarMensaje('Mascota eliminada correctamente');
-        this.listarMascotas();
+    this.mascotaService.listar().subscribe({
+      next: (respuesta) => {
+        this.dataSource.data = respuesta;
       },
-      error: (error) => {
-        console.error(error);
-        this.mostrarMensaje('Error al eliminar la mascota');
+      error: () => {
+        this.mensaje('Error al cargar las mascotas');
       }
     });
 
   }
 
-}
-  // MENSAJES
-  mostrarMensaje(mensaje: string): void {
-    this.snackBar.open(mensaje, 'Cerrar', {
+  buscar(event: Event): void {
+
+    const valor = (event.target as HTMLInputElement).value;
+
+    this.dataSource.filter = valor.trim().toLowerCase();
+
+  }
+
+  nuevo(): void {
+
+    const dialogRef = this.dialog.open(MascotaForm, {
+      width: '550px',
+      disableClose: true,
+      data: null
+    });
+
+    dialogRef.afterClosed().subscribe(resultado => {
+
+      if (resultado) {
+
+        this.mascotaService.registrar(resultado).subscribe({
+          next: () => {
+            this.mensaje('Mascota registrada correctamente');
+            this.listar();
+          },
+          error: () => {
+            this.mensaje('Error al registrar la mascota');
+          }
+        });
+
+      }
+
+    });
+
+  }
+
+  editar(mascota: Mascota): void {
+
+    const dialogRef = this.dialog.open(MascotaForm, {
+      width: '550px',
+      disableClose: true,
+      data: mascota
+    });
+
+    dialogRef.afterClosed().subscribe(resultado => {
+
+      if (resultado) {
+
+        this.mascotaService.actualizar(mascota.id, resultado).subscribe({
+          next: () => {
+            this.mensaje('Mascota actualizada correctamente');
+            this.listar();
+          },
+          error: () => {
+            this.mensaje('Error al actualizar la mascota');
+          }
+        });
+
+      }
+
+    });
+
+  }
+
+  eliminar(mascota: Mascota): void {
+
+    const dialogRef = this.dialog.open(ConfirmarDialog, {
+      width: '400px',
+      disableClose: true
+    });
+
+    dialogRef.afterClosed().subscribe(confirmado => {
+
+      if (confirmado) {
+
+        this.mascotaService.eliminar(mascota.id).subscribe({
+          next: () => {
+            this.mensaje('Mascota eliminada correctamente');
+            this.listar();
+          },
+          error: () => {
+            this.mensaje('Error al eliminar la mascota');
+          }
+        });
+
+      }
+
+    });
+
+  }
+
+  private mensaje(texto: string): void {
+
+    this.snackBar.open(texto, 'Cerrar', {
       duration: 3000,
       horizontalPosition: 'end',
       verticalPosition: 'top'
-
     });
 
   }
+
 }
-
-
