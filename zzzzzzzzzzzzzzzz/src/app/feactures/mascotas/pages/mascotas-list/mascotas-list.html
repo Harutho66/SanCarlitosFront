@@ -1,4 +1,33 @@
-<table mat-table [dataSource]="dataSource" class="mat-shadow-2">
+<div class="contenedor">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Gestión de mascotas</h1>
+      <p>Administración de mascotas registradas</p>
+    </div>
+
+    <button mat-flat-button color="primary" (click)="nuevo()">
+      <mat-icon>add</mat-icon>
+      Nueva mascota
+    </button>
+
+  </div>
+
+  <mat-form-field appearance="outline" class="buscador">
+
+  <mat-label>Buscar mascota</mat-label>
+
+  <input
+    matInput
+    placeholder="Nombre, especie o raza"
+    (keyup)="buscar($event)">
+
+  <mat-icon matSuffix>search</mat-icon>
+
+</mat-form-field>
+
+ <table mat-table [dataSource]="dataSource" class="mat-shadow-2">
 
   <!-- Weight Column -->
   <ng-container matColumnDef="id">
@@ -44,17 +73,41 @@
 
   <td mat-cell *matCellDef="let element">
 
-    <button
-      mat-icon-button
-      color="warn"
-      (click)="eliminar(element)">
-      <mat-icon>delete</mat-icon>
-    </button>
+  <!-- Botón editar -->
+  <button
+    mat-icon-button
+    color="primary"
+    matTooltip="Editar"
+    (click)="editar(element)">
+    <mat-icon>edit</mat-icon>
+  </button>
 
-  </td>
+  <!-- Botón eliminar -->
+  <button
+    mat-icon-button
+    color="warn"
+    matTooltip="Eliminar"
+    (click)="eliminar(element)">
+    <mat-icon>delete</mat-icon>
+  </button>
+
+</td>
+
 </ng-container>
 
   <tr mat-header-row *matHeaderRowDef="columnas"></tr>
   <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+  <tr *matNoDataRow>
+  <td colspan="8" class="sin-datos">
+    No se encontraron mascotas.
+  </td>
+</tr>
 </table>
 
+<mat-paginator
+  [pageSize]="5"
+  [pageSizeOptions]="[5, 10, 20]"
+  showFirstLastButtons>
+</mat-paginator>
+
+</div>

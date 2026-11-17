@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
@@ -7,17 +8,6 @@ export const routes: Routes = [
     loadComponent: () => import(
       './feactures/mascotas/pages/mascotas-list/mascotas-list'
     ).then(m => m.MascotasList)
-  },
-
-    {
-    path: '',
-    redirectTo: 'mascotas',
-    pathMatch: 'full'
-  },
-
-  {
-    path: '**',
-    redirectTo: 'mascotas'
   },
 
   {
@@ -40,5 +30,16 @@ export const routes: Routes = [
       './feactures/usuarios/pages/usuarios-list/usuarios-list'
     ).then(u => u.UsuariosList)
   },
-];
 
+  {
+    path: '',
+    redirectTo: 'mascotas',
+    pathMatch: 'full'
+  },
+
+  {
+    path: '**',
+    redirectTo: 'mascotas'
+  }
+
+];
