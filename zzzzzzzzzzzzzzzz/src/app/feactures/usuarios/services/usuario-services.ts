@@ -8,7 +8,7 @@ import { Usuario } from '../models/usuario';
 export class UsuarioServices {
 
     private http = inject(HttpClient);
-    private apiUrl = `${environment.apiUrl}/usuario`;
+    private apiUrl = `${environment.apiUrl}/usuarios`;
 
     //Registrar Usuario
 

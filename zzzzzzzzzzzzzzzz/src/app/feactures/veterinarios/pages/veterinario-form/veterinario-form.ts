@@ -44,8 +44,8 @@ export class VeterinarioForm implements OnInit {
     nombre: ['', Validators.required],
     apellido: ['', Validators.required],
     especialidad: ['', Validators.required],
-    telefono: ['', Validators.required],
-    correo: ['', Validators.required],
+    celular: ['', Validators.required],
+    matriculaProfesional: ['', Validators.required],
   });
 
   ngOnInit(): void {
@@ -58,8 +58,8 @@ export class VeterinarioForm implements OnInit {
         nombre: this.veterinario.nombre,
         apellido: this.veterinario.apellido,
         especialidad: this.veterinario.especialidad,
-        telefono: this.veterinario.telefono,
-        correo: this.veterinario.correo,
+        celular: this.veterinario.celular,
+        matriculaProfesional: this.veterinario.matriculaProfesional,
       });
 
     }

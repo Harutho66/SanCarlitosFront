@@ -45,8 +45,8 @@ export class VeterinariosList implements OnInit {
     'nombre',
     'apellido',
     'especialidad',
-    'telefono',
-    'correo',
+    'celular',
+    'matriculaProfesional',
     'acciones'
   ];
 

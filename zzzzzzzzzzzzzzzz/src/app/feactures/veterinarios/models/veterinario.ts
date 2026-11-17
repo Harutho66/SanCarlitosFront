@@ -3,6 +3,6 @@ export interface Veterinario {
     nombre: string;
     apellido: string;
     especialidad: string;
-    telefono: string;
-    correo: string;
+    celular: string;
+    matriculaProfesional: string;
 }

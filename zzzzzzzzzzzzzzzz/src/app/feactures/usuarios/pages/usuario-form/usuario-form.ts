@@ -43,7 +43,7 @@ export class UsuarioForm implements OnInit {
   formulario = this.fb.group({
     nombreUsuario: ['', Validators.required],
     correo: ['', Validators.required],
-    rol: ['', Validators.required],
+    password: ['', [Validators.required, Validators.minLength(8)]],
   });
 
   ngOnInit(): void {
@@ -55,7 +55,6 @@ export class UsuarioForm implements OnInit {
       this.formulario.patchValue({
         nombreUsuario: this.usuario.nombreUsuario,
         correo: this.usuario.correo,
-        rol: this.usuario.rol,
       });
 
     }

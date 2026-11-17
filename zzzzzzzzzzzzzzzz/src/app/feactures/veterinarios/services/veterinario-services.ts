@@ -9,7 +9,7 @@ import { Veterinario } from '../models/veterinario';
 export class VeterinarioServices {
 
     private http = inject(HttpClient);
-    private apiUrl = `${environment.apiUrl}/veterinario`;
+    private apiUrl = `${environment.apiUrl}/veterinarios`;
 
     //Registrar Veterinario
     
