@@ -3,15 +3,15 @@ import { inject, Service } from '@angular/core';
 import { environment } from '../../../../environments/environmen';
 import { Observable } from 'rxjs';
 import { Propietario } from '../models/propietario';
-import { PropietariosCreate } from '../models/propietarios-create';
+
 
 @Service()
-export class propietariosServices {
+export class PropietarioServices {
 
     private http = inject(HttpClient);
     private apiUrl = `${environment.apiUrl}/propietarios`;
 
-    //Listar propietarios
+    //Registrar Propietario
     
     listar(): Observable<Propietario[]> {
         return this.http.get<Propietario[]>(this.apiUrl);
@@ -23,21 +23,23 @@ export class propietariosServices {
         return this.http.get<Propietario>(`${this.apiUrl}/${id}`);
     }
 
-    // Registrar propietario
+    // Registrar Propietario
 
-    registrar(propietario: PropietariosCreate): Observable<Propietario>{
-        return this.http.post<Propietario>(this.apiUrl, propietario);
+    registrar(propietario: Omit<Propietario, 'id'>): Observable<Propietario> {
+    return this.http.post<Propietario>(this.apiUrl, propietario);
+
     }
 
-    //Actualizar propietario
-    actualizar(id: number, propietario: PropietariosCreate): Observable<void>{
-        return this.http.put<void>(`${this.apiUrl}/${id}`,propietario);
+    //Actualizar Propietario
+      actualizar(id: number, mascota: Omit<Propietario, 'id'>): Observable<Propietario> {
+    return this.http.put<Propietario>(`${this.apiUrl}/${id}`, mascota);
+
     }
 
-    //eliminar propietario
+    //eliminar Propietario
 
-    eliminar(id: number): Observable<void>{
-        return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    eliminar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+
     }
 }
-

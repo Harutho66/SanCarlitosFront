@@ -1,40 +1,46 @@
-import { Component, inject } from '@angular/core';
-import {MatTableModule} from '@angular/material/table';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { MatCardModule } from '@angular/material/card';
-
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { propietariosServices } from '../../services/propietario-services';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Propietario } from '../../models/propietario';
+import { PropietarioForm } from '../propietario-form/propietario-form';
+import { ConfirmarDialog } from '../confirmar-dialog/confirmar-dialog';
+import { PropietarioServices } from '../../services/propietario-services';
+
+
 
 @Component({
   selector: 'app-propietarios-list',
+  standalone: true,
   imports: [
-    ReactiveFormsModule,
+    CommonModule,
+    MatDialogModule,
     MatTableModule,
     MatButtonModule,
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatSelectModule,
-    MatCardModule,
-    MatSnackBarModule
+    MatPaginatorModule,
+    MatSortModule,
+    MatSnackBarModule,
+    MatTooltipModule
   ],
   templateUrl: './propietarios-list.html',
-  styleUrl: './propietarios-list.css',
+  styleUrl: './propietarios-list.css'
 })
-export class PropietariosList {
+export class PropietariosList implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private servicio = inject(propietariosServices);
+  private propietarioServices = inject(PropietarioServices);
+  private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
-
-  propietarios: Propietario[] = [];
 
   columnas: string[] = [
     'id',
@@ -47,41 +53,124 @@ export class PropietariosList {
     'acciones'
   ];
 
-  mostrarFormulario: boolean = false;
-  editando: boolean = false;
-  propietarioId: number | null = null;
-  cargando: boolean = false;
+  dataSource = new MatTableDataSource<Propietario>([]);
 
   ngOnInit(): void {
-    this.listarPropietario();
+    this.listar();
   }
-// LISTAR
-  listarPropietario(): void {
-    this.cargando = true;
-    this.servicio.listar().subscribe({
-      next: (r) => {
-        this.propietarios = r;
-        console.log(r)
-        this.cargando = false;
+
+  listar(): void {
+
+    this.propietarioServices.listar().subscribe({
+      next: (respuesta) => {
+        this.dataSource.data = respuesta;
       },
-      error: (error) => {
-        console.error(error);
-        this.cargando = false;
-        this.mostrarMensaje('Error al cargar las mascotas');
+      error: () => {
+        this.mensaje('Error al cargar los propietarios');
       }
     });
+
   }
-  // MENSAJES
-  mostrarMensaje(mensaje: string): void {
-    this.snackBar.open(mensaje, 'Cerrar', {
+
+  buscar(event: Event): void {
+
+    const valor = (event.target as HTMLInputElement).value;
+
+    this.dataSource.filter = valor.trim().toLowerCase();
+
+  }
+
+  nuevo(): void {
+
+    const dialogRef = this.dialog.open(PropietarioForm, {
+      width: '550px',
+      disableClose: true,
+      data: null
+    });
+
+    dialogRef.afterClosed().subscribe(resultado => {
+
+      if (resultado) {
+
+        this.propietarioServices.registrar(resultado).subscribe({
+          next: () => {
+            this.mensaje('Propietario registrado correctamente');
+            this.listar();
+          },
+          error: () => {
+            this.mensaje('Error al registrar el propietario');
+          }
+        });
+
+      }
+
+    });
+
+  }
+
+  editar(propietario: Propietario): void {
+
+    const dialogRef = this.dialog.open(PropietarioForm, {
+      width: '550px',
+      disableClose: true,
+      data: propietario
+    });
+
+    dialogRef.afterClosed().subscribe(resultado => {
+
+      if (resultado) {
+
+        this.propietarioServices.actualizar(propietario.id, resultado).subscribe({
+          next: () => {
+            this.mensaje('Propietario actualizado correctamente');
+            this.listar();
+          },
+          error: () => {
+            this.mensaje('Error al actualizar el propietario');
+          }
+        });
+
+      }
+
+    });
+
+  }
+
+  eliminar(propietario: Propietario): void {
+
+    const dialogRef = this.dialog.open(ConfirmarDialog, {
+      width: '400px',
+      disableClose: true
+    });
+
+    dialogRef.afterClosed().subscribe(confirmado => {
+
+      if (confirmado) {
+
+        this.propietarioServices.eliminar(propietario.id).subscribe({
+          next: () => {
+            this.mensaje('Propietario eliminado correctamente');
+            this.listar();
+          },
+          error: () => {
+            this.mensaje('Error al eliminar la mascota');
+          }
+        });
+
+      }
+
+    });
+
+  }
+
+  private mensaje(texto: string): void {
+
+    this.snackBar.open(texto, 'Cerrar', {
       duration: 3000,
       horizontalPosition: 'end',
       verticalPosition: 'top'
-
     });
 
   }
+
 }
-
-
-

@@ -1,86 +1,173 @@
-import { Component, inject } from '@angular/core';
-import {MatTableModule} from '@angular/material/table';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { MatCardModule } from '@angular/material/card';
-
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { veterinarioServices } from '../../services/veterinario-services';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { ConfirmarDialog } from '../confirmar-dialog/confirmar-dialog';
+import { VeterinarioForm } from '../veterinario-form/veterinario-form';
 import { Veterinario } from '../../models/veterinario';
+import { VeterinarioServices } from '../../services/veterinario-services';
 
 @Component({
-  selector: 'app-veterinarios-list',
+  selector: 'app-veterinario-list',
+  standalone: true,
   imports: [
-    ReactiveFormsModule,
+    CommonModule,
+    MatDialogModule,
     MatTableModule,
     MatButtonModule,
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatSelectModule,
-    MatCardModule,
-    MatSnackBarModule
+    MatPaginatorModule,
+    MatSortModule,
+    MatSnackBarModule,
+    MatTooltipModule
   ],
   templateUrl: './veterianarios-list.html',
-  styleUrl: './veterianarios-list.css',
+  styleUrl: './veterianarios-list.css'
 })
-export class VeterinariosList {
+export class VeterinariosList implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private servicio = inject(veterinarioServices);
+  private veterinarioServices = inject(VeterinarioServices);
+  private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
-
-  veterinarios: Veterinario[] = [];
 
   columnas: string[] = [
     'id',
     'nombre',
-    'especie',
-    'raza',
-    'sexo',
-    'propietarioId',
+    'apellido',
+    'especialidad',
+    'telefono',
+    'correo',
     'acciones'
   ];
 
-  mostrarFormulario: boolean = false;
-  editando: boolean = false;
-  mascotaId: number | null = null;
-  cargando: boolean = false;
+  dataSource = new MatTableDataSource<Veterinario>([]);
 
   ngOnInit(): void {
-    this.listarMascotas();
+    this.listar();
   }
-// LISTAR
-  listarMascotas(): void {
-    this.cargando = true;
-    this.servicio.listar().subscribe({
-      next: (r) => {
-        this.veterinarios = r;
-        console.log(r)
-        this.cargando = false;
+
+  listar(): void {
+
+    this.veterinarioServices.listar().subscribe({
+      next: (respuesta) => {
+        this.dataSource.data = respuesta;
       },
-      error: (error) => {
-        console.error(error);
-        this.cargando = false;
-        this.mostrarMensaje('Error al cargar las mascotas');
+      error: () => {
+        this.mensaje('Error al cargar los veterinarios');
       }
     });
+
   }
-  // MENSAJES
-  mostrarMensaje(mensaje: string): void {
-    this.snackBar.open(mensaje, 'Cerrar', {
+
+  buscar(event: Event): void {
+
+    const valor = (event.target as HTMLInputElement).value;
+
+    this.dataSource.filter = valor.trim().toLowerCase();
+
+  }
+
+  nuevo(): void {
+
+    const dialogRef = this.dialog.open(VeterinarioForm, {
+      width: '550px',
+      disableClose: true,
+      data: null
+    });
+
+    dialogRef.afterClosed().subscribe(resultado => {
+
+      if (resultado) {
+
+        this.veterinarioServices.registrar(resultado).subscribe({
+          next: () => {
+            this.mensaje('Veterinario registrado correctamente');
+            this.listar();
+          },
+          error: () => {
+            this.mensaje('Error al registrar el veterinario');
+          }
+        });
+
+      }
+
+    });
+
+  }
+
+  editar(veterinario: Veterinario): void {
+
+    const dialogRef = this.dialog.open(VeterinarioForm, {
+      width: '550px',
+      disableClose: true,
+      data: veterinario
+    });
+
+    dialogRef.afterClosed().subscribe(resultado => {
+
+      if (resultado) {
+
+        this.veterinarioServices.actualizar(veterinario.id, resultado).subscribe({
+          next: () => {
+            this.mensaje('Veterinario actualizado correctamente');
+            this.listar();
+          },
+          error: () => {
+            this.mensaje('Error al actualizar el veterinario');
+          }
+        });
+
+      }
+
+    });
+
+  }
+
+  eliminar(veterinario: Veterinario): void {
+
+    const dialogRef = this.dialog.open(ConfirmarDialog, {
+      width: '400px',
+      disableClose: true
+    });
+
+    dialogRef.afterClosed().subscribe(confirmado => {
+
+      if (confirmado) {
+
+        this.veterinarioServices.eliminar(veterinario.id).subscribe({
+          next: () => {
+            this.mensaje('Veterinario eliminado correctamente');
+            this.listar();
+          },
+          error: () => {
+            this.mensaje('Error al eliminar el veterinario');
+          }
+        });
+
+      }
+
+    });
+
+  }
+
+  private mensaje(texto: string): void {
+
+    this.snackBar.open(texto, 'Cerrar', {
       duration: 3000,
       horizontalPosition: 'end',
       verticalPosition: 'top'
-
     });
 
   }
+
 }
-
-
-

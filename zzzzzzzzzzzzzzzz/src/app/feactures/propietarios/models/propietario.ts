@@ -1,5 +1,5 @@
 export interface Propietario {
-    id: string;
+    id: number;
     nombre: string;
     apellido: string;
     celular: string;

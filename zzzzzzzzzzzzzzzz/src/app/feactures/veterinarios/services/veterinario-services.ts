@@ -3,15 +3,15 @@ import { inject, Service } from '@angular/core';
 import { environment } from '../../../../environments/environmen';
 import { Observable } from 'rxjs';
 import { Veterinario } from '../models/veterinario';
-import { VeterinarioCreate } from '../models/veterinario-create';
+
 
 @Service()
-export class veterinarioServices {
+export class VeterinarioServices {
 
     private http = inject(HttpClient);
-    private apiUrl = `${environment.apiUrl}/propietarios`;
+    private apiUrl = `${environment.apiUrl}/veterinario`;
 
-    //Listar propietarios
+    //Registrar Veterinario
     
     listar(): Observable<Veterinario[]> {
         return this.http.get<Veterinario[]>(this.apiUrl);
@@ -23,22 +23,23 @@ export class veterinarioServices {
         return this.http.get<Veterinario>(`${this.apiUrl}/${id}`);
     }
 
-    // Registrar propietario
+    // Registrar Veterinario
 
-    registrar(propietario: VeterinarioCreate): Observable<Veterinario>{
-        return this.http.post<Veterinario>(this.apiUrl, propietario);
+    registrar(veterinario: Omit<Veterinario, 'id'>): Observable<Veterinario> {
+    return this.http.post<Veterinario>(this.apiUrl, veterinario);
+
     }
 
-    //Actualizar propietario
-    actualizar(id: number, propietario: VeterinarioCreate): Observable<void>{
-        return this.http.put<void>(`${this.apiUrl}/${id}`,propietario);
+    //Actualizar Veterinario
+      actualizar(id: number, veterinario: Omit<Veterinario, 'id'>): Observable<Veterinario> {
+    return this.http.put<Veterinario>(`${this.apiUrl}/${id}`, veterinario);
+
     }
 
-    //eliminar propietario
+    //eliminar Veterinario
 
-    eliminar(id: number): Observable<void>{
-        return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    eliminar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+
     }
 }
-
-

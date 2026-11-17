@@ -33,5 +33,12 @@ export const routes: Routes = [
       './feactures/veterinarios/pages/veterianarios-list/veterianarios-list'
     ).then(v => v.VeterinariosList)
   },
+
+  {
+    path: 'usuarios',
+    loadComponent: () => import(
+      './feactures/usuarios/pages/usuarios-list/usuarios-list'
+    ).then(u => u.UsuariosList)
+  },
 ];
 
