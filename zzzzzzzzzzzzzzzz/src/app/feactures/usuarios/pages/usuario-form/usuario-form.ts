@@ -85,5 +85,8 @@ export class UsuarioForm implements OnInit {
   this.dialogRef.close(datos);
 
 }
+cancelar(): void {
+  this.dialogRef.close();
+}
 
 }
