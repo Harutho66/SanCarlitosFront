@@ -48,32 +48,42 @@ export class UsuarioForm implements OnInit {
 
   ngOnInit(): void {
 
-    if (this.usuario) {
+  if (this.usuario) {
 
-      this.titulo = 'Editar usuario';
+    this.titulo = 'Editar usuario';
 
-      this.formulario.patchValue({
-        nombreUsuario: this.usuario.nombreUsuario,
-        correo: this.usuario.correo,
-      });
+    this.formulario.patchValue({
+      nombreUsuario: this.usuario.nombreUsuario,
+      correo: this.usuario.correo,
+    });
 
-    }
+    this.formulario.get('password')?.clearValidators();
+    this.formulario.get('password')?.updateValueAndValidity();
 
   }
+
+}
 
   guardar(): void {
 
-    if (this.formulario.invalid) {
-      this.formulario.markAllAsTouched();
-      return;
-    }
-
-    this.dialogRef.close(this.formulario.getRawValue());
-
+  if (this.formulario.invalid) {
+    this.formulario.markAllAsTouched();
+    return;
   }
 
-  cancelar(): void {
-    this.dialogRef.close();
+  const datos = this.formulario.getRawValue();
+
+  if (this.usuario) {
+
+    const { password, ...datosActualizacion } = datos;
+
+    this.dialogRef.close(datosActualizacion);
+
+    return;
   }
+
+  this.dialogRef.close(datos);
+
+}
 
 }

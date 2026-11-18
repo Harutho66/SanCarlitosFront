@@ -14,10 +14,12 @@
       <input matInput type="email" formControlName="correo">
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-100">
-      <mat-label>Contraseña</mat-label>
-      <input matInput type="password" formControlName="password"> 
-      </mat-form-field>
+    @if (!usuario) {
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Contraseña</mat-label>
+    <input matInput type="password" formControlName="password">
+  </mat-form-field>
+}
 
   </form>
 
