@@ -1,21 +1,56 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { environment } from '../../../../environments/environmen';
 import { Observable } from 'rxjs';
 import { Mascota } from '../models/mascota';
 import { MascotaCreate } from '../models/mascota-create';
+import { MascotaQuery } from '../models/mascota-query';
+import { Paginacion } from '../../../core/models/paginacion';
+
 
 @Service()
 export class MascotasService {
 
     private http = inject(HttpClient);
     private apiUrl = `${environment.apiUrl}/mascotas`;
-
-    //Registrar Mascotas
     
-    listar(): Observable<Mascota[]> {
-        return this.http.get<Mascota[]>(this.apiUrl);
-    } 
+
+    //Listar Mascotas
+    
+    listarPaginado(
+  consulta: MascotaQuery
+): Observable<Paginacion<Mascota>> {
+
+  let params = new HttpParams()
+    .set('pageNumber', consulta.pageNumber)
+    .set('pageSize', consulta.pageSize);
+
+  if (consulta.nombre) {
+    params = params.set('nombre', consulta.nombre);
+  }
+
+  if (consulta.especie) {
+    params = params.set('especie', consulta.especie);
+  }
+
+  if (consulta.propietarioId) {
+    params = params.set('propietarioId', consulta.propietarioId);
+  }
+
+  if (consulta.ordenarPor) {
+    params = params.set('ordenarPor', consulta.ordenarPor);
+  }
+
+  if (consulta.descendente !== undefined) {
+    params = params.set('descendente', consulta.descendente);
+  }
+
+  return this.http.get<Paginacion<Mascota>>(
+    `${this.apiUrl}/paginado`,
+    { params }
+  );
+}
+
 
     // Obtener por Id
 

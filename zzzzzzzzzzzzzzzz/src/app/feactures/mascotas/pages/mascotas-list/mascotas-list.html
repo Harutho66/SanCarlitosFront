@@ -14,19 +14,6 @@
 
   </div>
 
-  <mat-form-field appearance="outline" class="buscador">
-
-  <mat-label>Buscar mascota</mat-label>
-
-  <input
-    matInput
-    placeholder="Nombre, especie o raza"
-    (keyup)="buscar($event)">
-
-  <mat-icon matSuffix>search</mat-icon>
-
-</mat-form-field>
-
  <table mat-table [dataSource]="dataSource" class="mat-shadow-2">
 
   <!-- Weight Column -->
@@ -105,9 +92,13 @@
 </table>
 
 <mat-paginator
-  [pageSize]="5"
+  [length]="totalRegistros"
+  [pageIndex]="paginaActual"
+  [pageSize]="tamanioPagina"
   [pageSizeOptions]="[5, 10, 20]"
+  (page)="cambiarPagina($event)"
   showFirstLastButtons>
 </mat-paginator>
+
 
 </div>
