@@ -8,6 +8,7 @@ import { MascotaQuery } from '../models/mascota-query';
 import { Paginacion } from '../../../core/models/paginacion';
 
 
+
 @Service()
 export class MascotasService {
 

@@ -14,18 +14,7 @@
 
   </div>
 
-  <mat-form-field appearance="outline" class="buscador">
 
-  <mat-label>Buscar propietario</mat-label>
-
-  <input
-    matInput
-    placeholder="Nombre, apellido o correo"
-    (keyup)="buscar($event)">
-
-  <mat-icon matSuffix>search</mat-icon>
-
-</mat-form-field>
 
   <table mat-table [dataSource]="dataSource" class="mat-shadow-2">
 
@@ -102,8 +91,11 @@
 </table>
 
 <mat-paginator
-  [pageSize]="5"
-  [pageSizeOptions]="[5, 10, 20]"
+  [length]="totalRegistros"
+  [pageIndex]="paginaActual"
+  [pageSize]="tamanioPagina"
+  [pageSizeOptions]="[10, 15, 20]"
+  (page)="cambiarPagina($event)"
   showFirstLastButtons>
 </mat-paginator>
 
