@@ -12,10 +12,11 @@ export class MascotasService {
 
     private http = inject(HttpClient);
     private apiUrl = `${environment.apiUrl}/mascotas`;
-
-    //Registrar Mascotas
     
-   listarPaginado(
+
+    //Listar Mascotas
+    
+    listarPaginado(
   consulta: MascotaQuery
 ): Observable<Paginacion<Mascota>> {
 

@@ -1,60 +1,64 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+
+import { Component, inject } from '@angular/core';
+
+import {
+  MatTableDataSource,
+  MatTableModule
+} from '@angular/material/table';
+
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { CommonModule } from '@angular/common';
+import { PropietarioServices } from '../../services/propietario-services';
 import { Propietario } from '../../models/propietario';
 import { PropietarioForm } from '../propietario-form/propietario-form';
 import { ConfirmarDialog } from '../confirmar-dialog/confirmar-dialog';
-import { PropietarioServices } from '../../services/propietario-services';
-
 
 
 @Component({
   selector: 'app-propietarios-list',
-  standalone: true,
   imports: [
     CommonModule,
     MatDialogModule,
     MatTableModule,
     MatButtonModule,
     MatIconModule,
-    MatFormFieldModule,
-    MatInputModule,
     MatPaginatorModule,
-    MatSortModule,
     MatSnackBarModule,
     MatTooltipModule
   ],
   templateUrl: './propietarios-list.html',
-  styleUrl: './propietarios-list.css'
+  styleUrl: './propietarios-list.css',
 })
-export class PropietariosList implements OnInit {
+export class PropietariosList {
 
-  private propietarioServices = inject(PropietarioServices);
+  private propietarioService = inject(PropietarioServices);
   private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
 
+  // COLUMNAS DE LA TABLA
   columnas: string[] = [
     'id',
     'nombre',
-    'apellido',
-    'celular',
-    'direccion',
-    'correo',
-    'fechaRegistro',
+    'especie',
+    'raza',
+    'sexo',
+    'fechaNacimiento',
+    'propietarioId',
     'acciones'
   ];
 
+  // FUENTE DE DATOS
   dataSource = new MatTableDataSource<Propietario>([]);
 
+  // CONFIGURACIÓN DE PAGINACIÓN
   totalRegistros = 0;
   paginaActual = 0;
   tamanioPagina = 10;
@@ -63,52 +67,46 @@ export class PropietariosList implements OnInit {
     this.listar();
   }
 
+  // LISTAR PROPIETARIOS PAGINADOS
   listar(): void {
 
-  const consulta = {
-    pageNumber: this.paginaActual + 1,
-    pageSize: this.tamanioPagina
-  };
+    const consulta = {
+      pageNumber: this.paginaActual + 1,
+      pageSize: this.tamanioPagina
+    };
 
-  this.propietarioServices.listarPaginado(consulta).subscribe({
+    this.propietarioService.listarPaginado(consulta).subscribe({
 
-    next: (respuesta) => {
+      next: (respuesta) => {
 
-      this.dataSource.data = respuesta.items;
+        this.dataSource.data = respuesta.items;
 
-      this.totalRegistros = respuesta.totalCount;
+        this.totalRegistros = respuesta.totalCount;
 
-      this.paginaActual = respuesta.pageNumber - 1;
+        this.paginaActual = respuesta.pageNumber - 1;
 
-      this.tamanioPagina = respuesta.pageSize;
+        this.tamanioPagina = respuesta.pageSize;
 
-    },
+      },
 
-    error: () => {
-      this.mensaje('Error al cargar las mascotas');
-    }
+      error: () => {
+        this.mensaje('Error al cargar los propietarios');
+      }
 
-  });
-
-}
-
-  buscar(event: Event): void {
-
-    const valor = (event.target as HTMLInputElement).value;
-
-    this.dataSource.filter = valor.trim().toLowerCase();
+    });
 
   }
 
+  // CAMBIAR DE PÁGINA O TAMAÑO
   cambiarPagina(event: PageEvent): void {
 
-  this.paginaActual = event.pageIndex;
+    this.paginaActual = event.pageIndex;
 
-  this.tamanioPagina = event.pageSize;
+    this.tamanioPagina = event.pageSize;
 
-  this.listar();
+    this.listar();
 
-}
+  }
 
   nuevo(): void {
 
@@ -122,15 +120,23 @@ export class PropietariosList implements OnInit {
 
       if (resultado) {
 
-        this.propietarioServices.registrar(resultado).subscribe({
+        this.propietarioService.registrar(resultado).subscribe({
+
           next: () => {
+
             this.mensaje('Propietario registrado correctamente');
+
+            // VOLVER A LA PRIMERA PÁGINA
             this.paginaActual = 0;
+
             this.listar();
+
           },
+
           error: () => {
             this.mensaje('Error al registrar el propietario');
           }
+
         });
 
       }
@@ -139,6 +145,7 @@ export class PropietariosList implements OnInit {
 
   }
 
+  // EDITAR PROPIETARIO
   editar(propietario: Propietario): void {
 
     const dialogRef = this.dialog.open(PropietarioForm, {
@@ -151,14 +158,20 @@ export class PropietariosList implements OnInit {
 
       if (resultado) {
 
-        this.propietarioServices.actualizar(propietario.id, resultado).subscribe({
+        this.propietarioService.actualizar(propietario.id, resultado).subscribe({
+
           next: () => {
+
             this.mensaje('Propietario actualizado correctamente');
+
             this.listar();
+
           },
+
           error: () => {
             this.mensaje('Error al actualizar el propietario');
           }
+
         });
 
       }
@@ -167,6 +180,7 @@ export class PropietariosList implements OnInit {
 
   }
 
+  // ELIMINAR PROPIETARIO
   eliminar(propietario: Propietario): void {
 
     const dialogRef = this.dialog.open(ConfirmarDialog, {
@@ -178,14 +192,20 @@ export class PropietariosList implements OnInit {
 
       if (confirmado) {
 
-        this.propietarioServices.eliminar(propietario.id).subscribe({
+        this.propietarioService.eliminar(propietario.id).subscribe({
+
           next: () => {
+
             this.mensaje('Propietario eliminado correctamente');
+
             this.listar();
+
           },
+
           error: () => {
-            this.mensaje('Error al eliminar la mascota');
+            this.mensaje('Error al eliminar el propietario');
           }
+
         });
 
       }
@@ -194,6 +214,7 @@ export class PropietariosList implements OnInit {
 
   }
 
+  // MENSAJES
   private mensaje(texto: string): void {
 
     this.snackBar.open(texto, 'Cerrar', {

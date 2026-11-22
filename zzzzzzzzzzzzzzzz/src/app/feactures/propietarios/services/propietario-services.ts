@@ -13,7 +13,7 @@ export class PropietarioServices {
     private http = inject(HttpClient);
     private apiUrl = `${environment.apiUrl}/propietarios`;
 
-    //Registrar Propietario
+    //Listar Propietario
     
     listarPaginado(
   consulta: PropietarioQuery
