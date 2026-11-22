@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -50,22 +50,42 @@ export class UsuariosList implements OnInit {
 
   dataSource = new MatTableDataSource<Usuario>([]);
 
+  totalRegistros = 0;
+  paginaActual = 0;
+  tamanioPagina = 10;
+
   ngOnInit(): void {
     this.listar();
   }
 
   listar(): void {
 
-    this.usuarioServices.listar().subscribe({
-      next: (respuesta) => {
-        this.dataSource.data = respuesta;
-      },
-      error: () => {
-        this.mensaje('Error al cargar los usuarios');
-      }
-    });
+  const consulta = {
+    pageNumber: this.paginaActual + 1,
+    pageSize: this.tamanioPagina
+  };
 
-  }
+  this.usuarioServices.listarPaginado(consulta).subscribe({
+
+    next: (respuesta) => {
+
+      this.dataSource.data = respuesta.items;
+
+      this.totalRegistros = respuesta.totalCount;
+
+      this.paginaActual = respuesta.pageNumber - 1;
+
+      this.tamanioPagina = respuesta.pageSize;
+
+    },
+
+    error: () => {
+      this.mensaje('Error al cargar los usuarios');
+    }
+
+  });
+
+}
 
   buscar(event: Event): void {
 
@@ -74,6 +94,16 @@ export class UsuariosList implements OnInit {
     this.dataSource.filter = valor.trim().toLowerCase();
 
   }
+
+  cambiarPagina(event: PageEvent): void {
+
+  this.paginaActual = event.pageIndex;
+
+  this.tamanioPagina = event.pageSize;
+
+  this.listar();
+
+}
 
   nuevo(): void {
 
@@ -90,6 +120,7 @@ export class UsuariosList implements OnInit {
         this.usuarioServices.registrar(resultado).subscribe({
           next: () => {
             this.mensaje('usuario registrado correctamente');
+            this.paginaActual = 0;
             this.listar();
           },
           error: () => {

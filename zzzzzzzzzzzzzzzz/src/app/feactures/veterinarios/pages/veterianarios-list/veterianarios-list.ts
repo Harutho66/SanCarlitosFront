@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -52,22 +52,42 @@ export class VeterinariosList implements OnInit {
 
   dataSource = new MatTableDataSource<Veterinario>([]);
 
+  totalRegistros = 0;
+  paginaActual = 0;
+  tamanioPagina = 10;
+
   ngOnInit(): void {
     this.listar();
   }
 
   listar(): void {
 
-    this.veterinarioServices.listar().subscribe({
-      next: (respuesta) => {
-        this.dataSource.data = respuesta;
-      },
-      error: () => {
-        this.mensaje('Error al cargar los veterinarios');
-      }
-    });
+  const consulta = {
+    pageNumber: this.paginaActual + 1,
+    pageSize: this.tamanioPagina
+  };
 
-  }
+  this.veterinarioServices.listarPaginado(consulta).subscribe({
+
+    next: (respuesta) => {
+
+      this.dataSource.data = respuesta.items;
+
+      this.totalRegistros = respuesta.totalCount;
+
+      this.paginaActual = respuesta.pageNumber - 1;
+
+      this.tamanioPagina = respuesta.pageSize;
+
+    },
+
+    error: () => {
+      this.mensaje('Error al cargar los veterinarios');
+    }
+
+  });
+
+}
 
   buscar(event: Event): void {
 
@@ -76,6 +96,16 @@ export class VeterinariosList implements OnInit {
     this.dataSource.filter = valor.trim().toLowerCase();
 
   }
+
+  cambiarPagina(event: PageEvent): void {
+
+  this.paginaActual = event.pageIndex;
+
+  this.tamanioPagina = event.pageSize;
+
+  this.listar();
+
+}
 
   nuevo(): void {
 
@@ -92,6 +122,7 @@ export class VeterinariosList implements OnInit {
         this.veterinarioServices.registrar(resultado).subscribe({
           next: () => {
             this.mensaje('Veterinario registrado correctamente');
+            this.paginaActual = 0;
             this.listar();
           },
           error: () => {

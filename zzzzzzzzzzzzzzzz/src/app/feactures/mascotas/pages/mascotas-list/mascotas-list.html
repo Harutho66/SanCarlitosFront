@@ -105,8 +105,11 @@
 </table>
 
 <mat-paginator
-  [pageSize]="5"
+  [length]="totalRegistros"
+  [pageIndex]="paginaActual"
+  [pageSize]="tamanioPagina"
   [pageSizeOptions]="[5, 10, 20]"
+  (page)="cambiarPagina($event)"
   showFirstLastButtons>
 </mat-paginator>
 
