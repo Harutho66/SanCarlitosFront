@@ -20,6 +20,7 @@ import { MascotasService } from '../../services/mascotas';
 import { Mascota } from '../../models/mascota';
 import { MascotaForm } from '../mascota-form/mascota-form';
 import { ConfirmarDialog } from '../confirmar-dialog/confirmar-dialog';
+import { FormsModule } from '@angular/forms';
 
 
 @Component({
@@ -36,6 +37,7 @@ import { ConfirmarDialog } from '../confirmar-dialog/confirmar-dialog';
     MatFormFieldModule,
    MatInputModule,
    MatSortModule,
+   FormsModule
   ],
   templateUrl: './mascotas-list.html',
   styleUrl: './mascotas-list.css',
@@ -64,6 +66,7 @@ export class MascotasList {
   totalRegistros = 0;
   paginaActual = 0;
   tamanioPagina = 10;
+  filtro = '';
 
   ngOnInit(): void {
     this.listar();
@@ -73,9 +76,14 @@ export class MascotasList {
   listar(): void {
 
     const consulta = {
-      pageNumber: this.paginaActual + 1,
-      pageSize: this.tamanioPagina
-    };
+  pageNumber: this.paginaActual + 1,
+  pageSize: this.tamanioPagina,
+  nombre: this.filtro || undefined,
+  especie: this.filtro || undefined,
+  propietarioId: this.filtro
+    ? Number(this.filtro) || undefined
+    : undefined
+};
 
   this.mascotaService.listarPaginado(consulta).subscribe({
 
@@ -96,6 +104,18 @@ export class MascotasList {
     }
 
   });
+
+}
+
+buscar(event: Event): void {
+
+  const valor = (event.target as HTMLInputElement).value;
+
+  this.filtro = valor.trim();
+
+  this.paginaActual = 0;
+
+  this.listar();
 
 }
 

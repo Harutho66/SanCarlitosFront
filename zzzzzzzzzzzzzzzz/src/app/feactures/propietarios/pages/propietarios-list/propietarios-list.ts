@@ -20,20 +20,25 @@ import { PropietarioServices } from '../../services/propietario-services';
 import { Propietario } from '../../models/propietario';
 import { PropietarioForm } from '../propietario-form/propietario-form';
 import { ConfirmarDialog } from '../confirmar-dialog/confirmar-dialog';
+import { FormsModule } from '@angular/forms';
 
 
 @Component({
   selector: 'app-propietarios-list',
   imports: [
-    CommonModule,
-    MatDialogModule,
-    MatTableModule,
-    MatButtonModule,
-    MatIconModule,
-    MatPaginatorModule,
-    MatSnackBarModule,
-    MatTooltipModule
-  ],
+  CommonModule,
+  MatDialogModule,
+  MatTableModule,
+  MatButtonModule,
+  MatIconModule,
+  MatPaginatorModule,
+  MatSnackBarModule,
+  MatTooltipModule,
+  MatFormFieldModule,
+  MatInputModule,
+  MatSortModule,
+  FormsModule
+],
   templateUrl: './propietarios-list.html',
   styleUrl: './propietarios-list.css',
 })
@@ -47,11 +52,11 @@ export class PropietariosList {
   columnas: string[] = [
     'id',
     'nombre',
-    'especie',
-    'raza',
-    'sexo',
-    'fechaNacimiento',
-    'propietarioId',
+    'apellido',
+    'celular',
+    'direccion',
+    'correo',
+    'fechaRegistro',
     'acciones'
   ];
 
@@ -62,6 +67,7 @@ export class PropietariosList {
   totalRegistros = 0;
   paginaActual = 0;
   tamanioPagina = 10;
+  filtro = '';
 
   ngOnInit(): void {
     this.listar();
@@ -72,8 +78,8 @@ export class PropietariosList {
 
     const consulta = {
       pageNumber: this.paginaActual + 1,
-      pageSize: this.tamanioPagina
-    };
+      pageSize: this.tamanioPagina,
+};
 
     this.propietarioService.listarPaginado(consulta).subscribe({
 
@@ -96,6 +102,18 @@ export class PropietariosList {
     });
 
   }
+
+  buscar(event: Event): void {
+
+  const valor = (event.target as HTMLInputElement).value;
+
+  this.filtro = valor.trim();
+
+  this.paginaActual = 0;
+
+  this.listar();
+
+}
 
   // CAMBIAR DE PÁGINA O TAMAÑO
   cambiarPagina(event: PageEvent): void {

@@ -14,7 +14,19 @@
 
   </div>
 
+  <mat-form-field appearance="outline" class="buscador">
 
+  <mat-label>Buscar por nombre, apellido o correo</mat-label>
+
+  <input
+    matInput
+    placeholder="Nombre, apellido o correo"
+    [(ngModel)]="filtro"
+    (keyup)="buscar($event)">
+
+  <mat-icon matSuffix>search</mat-icon>
+
+</mat-form-field>
 
   <table mat-table [dataSource]="dataSource" class="mat-shadow-2">
 
