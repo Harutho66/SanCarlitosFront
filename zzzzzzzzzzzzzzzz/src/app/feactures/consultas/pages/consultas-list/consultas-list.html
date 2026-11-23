@@ -1,0 +1,103 @@
+
+<div class="contenedor">
+
+  <h2>Gestión de Consultas</h2>
+
+  <!-- BUSCADOR -->
+  <div class="buscador">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mascota</mat-label>
+      <input
+        matInput
+        [(ngModel)]="mascotaNombre"
+        placeholder="Nombre de mascota">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Veterinario</mat-label>
+      <input
+        matInput
+        [(ngModel)]="veterinarioNombre"
+        placeholder="Nombre de veterinario">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Diagnóstico</mat-label>
+      <input
+        matInput
+        [(ngModel)]="diagnostico"
+        placeholder="Buscar diagnóstico">
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="buscar()">
+      Buscar
+    </button>
+
+  </div>
+
+  <!-- TABLA -->
+  <table mat-table [dataSource]="dataSource">
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>ID</th>
+      <td mat-cell *matCellDef="let consulta">{{ consulta.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="mascotaNombre">
+      <th mat-header-cell *matHeaderCellDef>Mascota</th>
+      <td mat-cell *matCellDef="let consulta">{{ consulta.mascotaNombre }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="veterinarioNombre">
+      <th mat-header-cell *matHeaderCellDef>Veterinario</th>
+      <td mat-cell *matCellDef="let consulta">{{ consulta.veterinarioNombre }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="fechaConsulta">
+      <th mat-header-cell *matHeaderCellDef>Fecha</th>
+      <td mat-cell *matCellDef="let consulta">
+        {{ consulta.fechaConsulta | date:'dd/MM/yyyy HH:mm' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="motivo">
+      <th mat-header-cell *matHeaderCellDef>Motivo</th>
+      <td mat-cell *matCellDef="let consulta">{{ consulta.motivo }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="diagnostico">
+      <th mat-header-cell *matHeaderCellDef>Diagnóstico</th>
+      <td mat-cell *matCellDef="let consulta">{{ consulta.diagnostico }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="costo">
+      <th mat-header-cell *matHeaderCellDef>Costo</th>
+      <td mat-cell *matCellDef="let consulta">
+        {{ consulta.costo | currency:'BOB':'symbol':'1.2-2' }}
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+
+    <tr *matNoDataRow>
+      <td colspan="7">
+        No se encontraron consultas.
+      </td>
+    </tr>
+
+  </table>
+
+  <!-- PAGINACIÓN -->
+  <mat-paginator
+    [length]="totalRegistros"
+    [pageIndex]="paginaActual"
+    [pageSize]="tamanioPagina"
+    [pageSizeOptions]="[5, 10, 20]"
+    (page)="cambiarPagina($event)"
+    showFirstLastButtons>
+  </mat-paginator>
+
+</div>
+

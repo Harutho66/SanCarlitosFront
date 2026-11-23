@@ -1,0 +1,95 @@
+
+import { Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+
+import { ConsultaServices } from '../../services/consulta-services';
+import { Consulta } from '../../models/consulta';
+import { ConsultaQuery } from '../../models/consulta-query';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-consulta-list',
+  imports: [
+  CommonModule,
+  FormsModule,
+  MatTableModule,
+  MatPaginatorModule,
+  MatFormFieldModule,
+  MatInputModule,
+  MatButtonModule
+],
+  templateUrl: './consultas-list.html',
+styleUrl: './consultas-list.css'
+})
+export class ConsultasList implements OnInit {
+
+  private consultaService = inject(ConsultaServices);
+
+  columnas: string[] = [
+    'id',
+    'mascotaNombre',
+    'veterinarioNombre',
+    'fechaConsulta',
+    'motivo',
+    'diagnostico',
+    'costo'
+  ];
+
+  dataSource = new MatTableDataSource<Consulta>([]);
+
+  totalRegistros = 0;
+  paginaActual = 0;
+  tamanioPagina = 10;
+
+  mascotaNombre = '';
+  veterinarioNombre = '';
+  diagnostico = '';
+
+  ngOnInit(): void {
+    this.listar();
+  }
+
+  listar(): void {
+
+    const consulta: ConsultaQuery = {
+      pageNumber: this.paginaActual + 1,
+      pageSize: this.tamanioPagina,
+      mascotaNombre: this.mascotaNombre || undefined,
+      veterinarioNombre: this.veterinarioNombre || undefined,
+      diagnostico: this.diagnostico || undefined
+    };
+
+    this.consultaService.listarPaginado(consulta).subscribe({
+
+      next: (respuesta) => {
+        this.dataSource.data = respuesta.items;
+        this.totalRegistros = respuesta.totalCount;
+        this.paginaActual = respuesta.pageNumber - 1;
+        this.tamanioPagina = respuesta.pageSize;
+      },
+
+      error: (error) => {
+        console.error('Error al cargar consultas', error);
+      }
+
+    });
+  }
+
+  buscar(): void {
+    this.paginaActual = 0;
+    this.listar();
+  }
+
+  cambiarPagina(event: PageEvent): void {
+    this.paginaActual = event.pageIndex;
+    this.tamanioPagina = event.pageSize;
+    this.listar();
+  }
+
+}

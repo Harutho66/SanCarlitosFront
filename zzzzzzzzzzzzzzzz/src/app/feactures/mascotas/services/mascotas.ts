@@ -3,7 +3,6 @@ import { inject, Service } from '@angular/core';
 import { environment } from '../../../../environments/environmen';
 import { Observable } from 'rxjs';
 import { Mascota } from '../models/mascota';
-import { MascotaCreate } from '../models/mascota-create';
 import { MascotaQuery } from '../models/mascota-query';
 import { Paginacion } from '../../../core/models/paginacion';
 

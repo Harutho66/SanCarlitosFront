@@ -32,6 +32,13 @@ export const routes: Routes = [
   },
 
   {
+    path: 'consultas',
+    loadComponent: () => import(
+      './feactures/consultas/pages/consultas-list/consultas-list'
+    ).then(c => c.ConsultasList)
+  },
+
+  {
     path: '',
     redirectTo: 'mascotas',
     pathMatch: 'full'
