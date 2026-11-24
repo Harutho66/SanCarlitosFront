@@ -1,9 +1,225 @@
-import { Component } from '@angular/core';
+/*import { CommonModule } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import {
+  FormArray,
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+import { Router } from '@angular/router';
+
+// Angular Material
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+
+// Servicios y modelos
+import { ConsultaServices } from '../../services/consulta-services';
+import { ConsultaCreate } from '../../models/consulta-create';
 
 @Component({
-  imports: [],
   selector: 'app-consulta-form',
-  styleUrl: './consulta-form.css',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatDividerModule,
+    MatSnackBarModule,
+    MatProgressSpinnerModule
+  ],
   templateUrl: './consulta-form.html',
+  styleUrl: './consulta-form.css'
 })
-export class ConsultaForm {}
+export class ConsultaForm {
+
+  // Inyección de dependencias
+  private fb = inject(FormBuilder);
+  private consultaService = inject(ConsultaServices);
+  private snackBar = inject(MatSnackBar);
+  private router = inject(Router);
+
+  // Estado del formulario
+  guardando = false;
+
+  // Formulario principal
+  formulario = this.fb.group({
+    mascotaId: [null as number | null, Validators.required],
+    veterinarioId: [null as number | null, Validators.required],
+
+    fechaConsulta: ['', Validators.required],
+
+    motivo: ['', [
+      Validators.required,
+      Validators.minLength(3),
+      Validators.maxLength(250)
+    ]],
+
+    costo: [0, [
+      Validators.required,
+      Validators.min(0),
+      Validators.max(1000000)
+    ]],
+
+    tratamientos: this.fb.array([
+      this.crearTratamiento()
+    ])
+  });
+
+  // Obtener el FormArray de tratamientos
+  get tratamientos(): FormArray {
+    return this.formulario.get('tratamientos') as FormArray;
+  }
+
+  // Crear un nuevo tratamiento
+  crearTratamiento() {
+    return this.fb.group({
+      descripcion: ['', [
+        Validators.required,
+        Validators.minLength(1),
+        Validators.maxLength(300)
+      ]],
+
+      medicamento: ['', [
+        Validators.required,
+        Validators.maxLength(150)
+      ]],
+
+      dosis: ['', [
+        Validators.required,
+        Validators.maxLength(100)
+      ]],
+
+      duracionDias: [1, [
+        Validators.required,
+        Validators.min(1),
+        Validators.max(3650)
+      ]],
+
+      costo: [0, [
+        Validators.required,
+        Validators.min(0),
+        Validators.max(1000000)
+      ]]
+    });
+  }
+
+  // Agregar tratamiento
+  agregarTratamiento(): void {
+    this.tratamientos.push(this.crearTratamiento());
+  }
+
+  // Eliminar tratamiento
+  eliminarTratamiento(index: number): void {
+    if (this.tratamientos.length > 1) {
+      this.tratamientos.removeAt(index);
+    }
+  }
+
+  // Calcular el costo de los tratamientos
+  get costoTratamientos(): number {
+    return this.tratamientos.controls.reduce((total, control) => {
+      return total + Number(control.get('costo')?.value || 0);
+    }, 0);
+  }
+
+  // Calcular el costo total
+  get costoTotal(): number {
+    const costoConsulta = Number(
+      this.formulario.get('costo')?.value || 0
+    );
+
+    return costoConsulta + this.costoTratamientos;
+  }
+
+  // Registrar consulta completa
+  guardar(): void {
+
+    if (this.formulario.invalid) {
+      this.formulario.markAllAsTouched();
+
+      this.snackBar.open(
+        'Verifique los campos obligatorios.',
+        'Cerrar',
+        { duration: 3000 }
+      );
+
+      return;
+    }
+
+    if (this.guardando) {
+      return;
+    }
+
+    const valor = this.formulario.getRawValue();
+
+    const dto: ConsultaCreate = {
+      mascotaId: valor.mascotaId!,
+      veterinarioId: valor.veterinarioId!,
+      fechaConsulta: valor.fechaConsulta!,
+      motivo: valor.motivo!,
+      costo: Number(valor.costo),
+
+      tratamientos: valor.tratamientos.map(t => ({
+        descripcion: t.descripcion!,
+        medicamento: t.medicamento!,
+        dosis: t.dosis!,
+        duracionDias: Number(t.duracionDias),
+        costo: Number(t.costo)
+      }))
+    };
+
+    this.guardando = true;
+
+    this.consultaService.consultaCreate(dto).subscribe({
+
+      next: (respuesta) => {
+        this.guardando = false;
+
+        this.snackBar.open(
+          `${respuesta.mensaje} Total: ${respuesta.costoTotal} Bs.`,
+          'Cerrar',
+          { duration: 5000 }
+        );
+
+        this.router.navigate(['/consultas']);
+      },
+
+      error: (error) => {
+        this.guardando = false;
+
+        const mensaje = error.error?.mensaje ||
+          'No se pudo registrar la consulta.';
+
+        this.snackBar.open(
+          mensaje,
+          'Cerrar',
+          { duration: 5000 }
+        );
+      }
+
+    });
+  }
+
+  // Cancelar y volver al listado
+  cancelar(): void {
+    this.router.navigate(['/consultas']);
+  }
+
+}*/
+
