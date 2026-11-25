@@ -49,4 +49,18 @@ export class ConsultaServices {
       { params }
     );
   }
+  obtenerTodas(): Observable<Consulta[]> {
+  return this.http.get<Consulta[]>(this.apiUrl);
+}
+
+obtenerPorId(id: number): Observable<Consulta> {
+  return this.http.get<Consulta>(`${this.apiUrl}/${id}`);
+}
+
+  consultaCreate(dto: any): Observable<any> {
+  return this.http.post<any>(
+    `${this.apiUrl}/completa`,
+    dto
+  );
+}
 }

@@ -1,5 +1,5 @@
-/*import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -24,6 +24,10 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 // Servicios y modelos
 import { ConsultaServices } from '../../services/consulta-services';
 import { ConsultaCreate } from '../../models/consulta-create';
+import { VeterinarioServices } from '../../../veterinarios/services/veterinario-services';
+import { MascotasService } from '../../../mascotas/services/mascotas';
+import { Veterinario } from '../../../veterinarios/models/veterinario';
+import { Mascota } from '../../../mascotas/models/mascota';
 
 @Component({
   selector: 'app-consulta-form',
@@ -46,16 +50,20 @@ import { ConsultaCreate } from '../../models/consulta-create';
   templateUrl: './consulta-form.html',
   styleUrl: './consulta-form.css'
 })
-export class ConsultaForm {
-
+export class ConsultaForm implements OnInit{
+  
   // Inyección de dependencias
   private fb = inject(FormBuilder);
   private consultaService = inject(ConsultaServices);
   private snackBar = inject(MatSnackBar);
   private router = inject(Router);
+  private mascotasService = inject(MascotasService);
+  private veterinarioServices = inject(VeterinarioServices);
 
   // Estado del formulario
   guardando = false;
+  mascotas: Mascota[] = [];
+  veterinarios: Veterinario[] = [];
 
   // Formulario principal
   formulario = this.fb.group({
@@ -147,6 +155,39 @@ export class ConsultaForm {
     return costoConsulta + this.costoTratamientos;
   }
 
+  ngOnInit(): void {
+  this.listarMascotas();
+  this.listarVeterinarios();
+}
+
+listarMascotas(): void {
+  this.mascotasService.listarPaginado({
+    pageNumber: 1,
+    pageSize: 100
+  }).subscribe({
+    next: (data) => {
+      this.mascotas = data.items;
+    },
+    error: (error) => {
+      console.error('Error al listar mascotas:', error);
+    }
+  });
+}
+
+listarVeterinarios(): void {
+  this.veterinarioServices.listarPaginado({
+    pageNumber: 1,
+    pageSize: 100
+  }).subscribe({
+    next: (data) => {
+      this.veterinarios = data.items;
+    },
+    error: (error) => {
+      console.error('Error al listar veterinarios:', error);
+    }
+  });
+}
+
   // Registrar consulta completa
   guardar(): void {
 
@@ -221,5 +262,5 @@ export class ConsultaForm {
     this.router.navigate(['/consultas']);
   }
 
-}*/
+}
 

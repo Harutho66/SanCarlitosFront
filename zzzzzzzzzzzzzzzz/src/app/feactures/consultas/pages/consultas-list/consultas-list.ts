@@ -12,6 +12,10 @@ import { ConsultaServices } from '../../services/consulta-services';
 import { Consulta } from '../../models/consulta';
 import { ConsultaQuery } from '../../models/consulta-query';
 import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { TratamientosDialog } from '../tratamientos-dialog/tratamientos-dialog';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-consulta-list',
@@ -22,7 +26,9 @@ import { FormsModule } from '@angular/forms';
   MatPaginatorModule,
   MatFormFieldModule,
   MatInputModule,
-  MatButtonModule
+  MatButtonModule,
+  MatIconModule,
+  MatDialogModule
 ],
   templateUrl: './consultas-list.html',
 styleUrl: './consultas-list.css'
@@ -30,6 +36,8 @@ styleUrl: './consultas-list.css'
 export class ConsultasList implements OnInit {
 
   private consultaService = inject(ConsultaServices);
+  private dialog = inject(MatDialog);
+  private router = inject(Router);
 
   columnas: string[] = [
     'id',
@@ -38,7 +46,8 @@ export class ConsultasList implements OnInit {
     'fechaConsulta',
     'motivo',
     'diagnostico',
-    'costo'
+    'costo',
+    'acciones'
   ];
 
   dataSource = new MatTableDataSource<Consulta>([]);
@@ -81,6 +90,10 @@ export class ConsultasList implements OnInit {
     });
   }
 
+  irNuevaConsulta(): void {
+  this.router.navigate(['/consultas/nueva']);
+}
+
   buscar(): void {
     this.paginaActual = 0;
     this.listar();
@@ -91,5 +104,12 @@ export class ConsultasList implements OnInit {
     this.tamanioPagina = event.pageSize;
     this.listar();
   }
+
+  verTratamientos(consulta: Consulta): void {
+  this.dialog.open(TratamientosDialog, {
+    width: '800px',
+    data: consulta
+  });
+}
 
 }

@@ -31,6 +31,13 @@ export const routes: Routes = [
     ).then(u => u.UsuariosList)
   },
 
+   {
+  path: 'consultas/nueva',
+  loadComponent: () => import(
+    './feactures/consultas/pages/consulta-form/consulta-form'
+  ).then(c => c.ConsultaForm)
+},
+
   {
     path: 'consultas',
     loadComponent: () => import(
