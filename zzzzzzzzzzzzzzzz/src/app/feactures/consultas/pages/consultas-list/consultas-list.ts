@@ -108,7 +108,10 @@ export class ConsultasList implements OnInit {
   verTratamientos(consulta: Consulta): void {
   this.dialog.open(TratamientosDialog, {
     width: '800px',
-    data: consulta
+    data: {
+      ...consulta,
+      consultaId: consulta.id
+    }
   });
 }
 

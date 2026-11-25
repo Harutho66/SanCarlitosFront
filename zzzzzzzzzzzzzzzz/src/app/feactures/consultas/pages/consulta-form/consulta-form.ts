@@ -50,8 +50,8 @@ import { Mascota } from '../../../mascotas/models/mascota';
   templateUrl: './consulta-form.html',
   styleUrl: './consulta-form.css'
 })
-export class ConsultaForm implements OnInit{
-  
+export class ConsultaForm implements OnInit {
+
   // Inyección de dependencias
   private fb = inject(FormBuilder);
   private consultaService = inject(ConsultaServices);
@@ -59,6 +59,7 @@ export class ConsultaForm implements OnInit{
   private router = inject(Router);
   private mascotasService = inject(MascotasService);
   private veterinarioServices = inject(VeterinarioServices);
+
 
   // Estado del formulario
   guardando = false;
@@ -156,37 +157,37 @@ export class ConsultaForm implements OnInit{
   }
 
   ngOnInit(): void {
-  this.listarMascotas();
-  this.listarVeterinarios();
-}
+    this.listarMascotas();
+    this.listarVeterinarios();
+  }
 
-listarMascotas(): void {
-  this.mascotasService.listarPaginado({
-    pageNumber: 1,
-    pageSize: 100
-  }).subscribe({
-    next: (data) => {
-      this.mascotas = data.items;
-    },
-    error: (error) => {
-      console.error('Error al listar mascotas:', error);
-    }
-  });
-}
+  listarMascotas(): void {
+    this.mascotasService.listarPaginado({
+      pageNumber: 1,
+      pageSize: 100
+    }).subscribe({
+      next: (data) => {
+        this.mascotas = data.items;
+      },
+      error: (error) => {
+        console.error('Error al listar mascotas:', error);
+      }
+    });
+  }
 
-listarVeterinarios(): void {
-  this.veterinarioServices.listarPaginado({
-    pageNumber: 1,
-    pageSize: 100
-  }).subscribe({
-    next: (data) => {
-      this.veterinarios = data.items;
-    },
-    error: (error) => {
-      console.error('Error al listar veterinarios:', error);
-    }
-  });
-}
+  listarVeterinarios(): void {
+    this.veterinarioServices.listarPaginado({
+      pageNumber: 1,
+      pageSize: 100
+    }).subscribe({
+      next: (data) => {
+        this.veterinarios = data.items;
+      },
+      error: (error) => {
+        console.error('Error al listar veterinarios:', error);
+      }
+    });
+  }
 
   // Registrar consulta completa
   guardar(): void {

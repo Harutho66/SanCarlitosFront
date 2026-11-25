@@ -43,32 +43,45 @@
             <div class="form-grid">
 
               <mat-form-field appearance="outline">
-                <mat-label>ID de mascota</mat-label>
-                <input
-                  matInput
-                  type="number"
-                  formControlName="mascotaId"
-                  placeholder="Ingrese el ID de la mascota">
-                <mat-icon matPrefix>pets</mat-icon>
-                @if (formulario.get('mascotaId')?.hasError('required') &&
-                     formulario.get('mascotaId')?.touched) {
-                  <mat-error>Seleccione una mascota</mat-error>
-                }
-              </mat-form-field>
+  <mat-label>Seleccionar mascota</mat-label>
+  <mat-select formControlName="mascotaId">
+    @for (mascota of mascotas; track mascota.id) {
+      <mat-option [value]="mascota.id">
+        {{ mascota.nombre }} - {{ mascota.especie }}
+      </mat-option>
+    }
+  </mat-select>
+
+  <mat-error>
+    Debe seleccionar una mascota.
+  </mat-error>
+</mat-form-field>
+
 
               <mat-form-field appearance="outline">
-                <mat-label>ID de veterinario</mat-label>
-                <input
-                  matInput
-                  type="number"
-                  formControlName="veterinarioId"
-                  placeholder="Ingrese el ID del veterinario">
-                <mat-icon matPrefix>person</mat-icon>
-                @if (formulario.get('veterinarioId')?.hasError('required') &&
-                     formulario.get('veterinarioId')?.touched) {
-                  <mat-error>Seleccione un veterinario</mat-error>
-                }
-              </mat-form-field>
+
+  <mat-label>Seleccionar veterinario</mat-label>
+
+  <mat-select formControlName="veterinarioId">
+
+    @for (veterinario of veterinarios; track veterinario.id) {
+
+      <mat-option [value]="veterinario.id">
+
+        {{ veterinario.nombre }}
+
+      </mat-option>
+
+    }
+
+  </mat-select>
+
+  <mat-error>
+    Debe seleccionar un veterinario.
+  </mat-error>
+
+</mat-form-field>
+
 
               <mat-form-field appearance="outline">
                 <mat-label>Fecha y hora</mat-label>
