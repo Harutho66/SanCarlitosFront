@@ -1,5 +1,44 @@
 <div class="page-container">
 
+    <!-- BARRA SUPERIOR SAN CARLITOS -->
+  <header class="brand-bar">
+    <div class="brand-left">
+      <div class="brand-logo">
+        <mat-icon>pets</mat-icon>
+      </div>
+
+      <div class="brand-name">
+        <h2>SanCarlitos</h2>
+        <span>Sistema Veterinario</span>
+      </div>
+
+      <div class="brand-divider"></div>
+
+      <div class="brand-medical-icon">
+        <mat-icon>medical_services</mat-icon>
+      </div>
+    </div>
+
+    <div class="brand-user">
+      <mat-icon>account_circle</mat-icon>
+      <span>Administrador</span>
+      <mat-icon>keyboard_arrow_down</mat-icon>
+    </div>
+  </header>
+
+  <!-- HUELLAS DECORATIVAS -->
+  <div class="paw-decoration paw-one">
+    <mat-icon>pets</mat-icon>
+  </div>
+
+  <div class="paw-decoration paw-two">
+    <mat-icon>pets</mat-icon>
+  </div>
+
+  <div class="paw-decoration paw-three">
+    <mat-icon>pets</mat-icon>
+  </div>
+
   <!-- ENCABEZADO -->
   <header class="page-header">
     <div class="header-info">
@@ -128,6 +167,28 @@
               }
               @if (formulario.get('motivo')?.hasError('minlength') &&
                    formulario.get('motivo')?.touched) {
+                <mat-error>Ingrese al menos 3 caracteres</mat-error>
+              }
+            </mat-form-field>
+
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Diagnóstico</mat-label>
+
+              <textarea
+                matInput
+                rows="3"
+                formControlName="diagnostico"
+                placeholder="Describa el diagnóstico médico de la mascota...">
+              </textarea>
+
+              @if (formulario.get('diagnostico')?.hasError('required') &&
+                  formulario.get('diagnostico')?.touched) {
+                <mat-error>El diagnóstico es obligatorio</mat-error>
+              }
+
+              @if (formulario.get('diagnostico')?.hasError('minlength') &&
+                  formulario.get('diagnostico')?.touched) {
                 <mat-error>Ingrese al menos 3 caracteres</mat-error>
               }
             </mat-form-field>
@@ -365,5 +426,16 @@
     </div>
 
   </form>
+
+  <footer class="brand-footer">
+  <div class="footer-paw">
+    <mat-icon>pets</mat-icon>
+  </div>
+
+  <div class="footer-message">
+    Cuidamos a quienes más amas
+    <mat-icon>favorite_border</mat-icon>
+  </div>
+</footer>
 
 </div>

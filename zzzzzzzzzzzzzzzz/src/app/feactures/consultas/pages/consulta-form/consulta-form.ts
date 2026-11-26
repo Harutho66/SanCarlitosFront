@@ -79,6 +79,12 @@ export class ConsultaForm implements OnInit {
       Validators.maxLength(250)
     ]],
 
+    diagnostico: ['', [
+      Validators.required,
+      Validators.minLength(3),
+      Validators.maxLength(500)
+    ]],
+
     costo: [0, [
       Validators.required,
       Validators.min(0),
@@ -215,6 +221,7 @@ export class ConsultaForm implements OnInit {
       veterinarioId: valor.veterinarioId!,
       fechaConsulta: valor.fechaConsulta!,
       motivo: valor.motivo!,
+      diagnostico: valor.diagnostico!,
       costo: Number(valor.costo),
 
       tratamientos: valor.tratamientos.map(t => ({
