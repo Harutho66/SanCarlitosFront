@@ -31,8 +31,8 @@ export class MascotasService {
     params = params.set('especie', consulta.especie);
   }
 
-  if (consulta.propietarioId) {
-    params = params.set('propietarioId', consulta.propietarioId);
+  if (consulta.propietarioNombre) {
+  params = params.set('propietarioNombre', consulta.propietarioNombre);
   }
 
   if (consulta.ordenarPor) {

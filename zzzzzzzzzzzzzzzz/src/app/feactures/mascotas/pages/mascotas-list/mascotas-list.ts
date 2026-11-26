@@ -75,14 +75,14 @@ export class MascotasList {
   // LISTAR MASCOTAS PAGINADAS
   listar(): void {
 
-    const consulta = {
+  const valor = this.filtro.trim();
+
+  const consulta = {
   pageNumber: this.paginaActual + 1,
   pageSize: this.tamanioPagina,
   nombre: this.filtro || undefined,
   especie: this.filtro || undefined,
-  propietarioId: this.filtro
-    ? Number(this.filtro) || undefined
-    : undefined
+  propietarioNombre: this.filtro || undefined
 };
 
   this.mascotaService.listarPaginado(consulta).subscribe({
@@ -90,11 +90,8 @@ export class MascotasList {
     next: (respuesta) => {
 
       this.dataSource.data = respuesta.items;
-
       this.totalRegistros = respuesta.totalCount;
-
       this.paginaActual = respuesta.pageNumber - 1;
-
       this.tamanioPagina = respuesta.pageSize;
 
     },
