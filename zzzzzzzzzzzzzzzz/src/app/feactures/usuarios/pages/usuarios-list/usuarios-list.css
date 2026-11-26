@@ -1,22 +1,93 @@
+
+:host {
+  display: block;
+  min-height: 100%;
+  background: #edf3fc;
+  color: #102f53;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* CONTENEDOR */
 .contenedor {
-  padding: 24px;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 18px 16px 35px;
 }
 
-.encabezado {
+/* ENCABEZADO */
+.encabezado-principal {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
   gap: 16px;
+  margin-bottom: 24px;
 }
 
-.encabezado h1 {
+.icono-encabezado {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #063b68, #0877c9);
+  color: white;
+}
+
+.icono-encabezado mat-icon {
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.encabezado-info h1 {
   margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #063b68;
 }
 
-.encabezado p {
-  color: #666;
-  margin-bottom: 0;
+.encabezado-info p {
+  margin: 3px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.encabezado-principal button {
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 25px;
+  padding: 8px 20px;
+  background: #0877c9;
+  color: white;
+  font-weight: 700;
+}
+
+/* BUSCADOR */
+.tarjeta-busqueda {
+  background: white;
+  padding: 18px;
+  border: 1px solid #cfe0f5;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(16, 47, 83, 0.06);
+}
+
+.titulo-busqueda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #063b68;
+}
+
+.titulo-busqueda mat-icon {
+  color: #0877c9;
 }
 
 .buscador {
@@ -24,6 +95,58 @@
   max-width: 400px;
 }
 
+/* REGISTRO */
+.tarjeta-registro {
+  background: white;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(16, 47, 83, 0.07);
+}
+
+/* BARRA AZUL */
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  margin: 0;
+  background: linear-gradient(110deg, #063b68, #075b91);
+  color: white;
+}
+
+.numero-seccion {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #0785d5;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.titulo-seccion h2 {
+  margin: 0;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.titulo-seccion p {
+  margin: 4px 0 0;
+  color: #e0efff;
+  font-size: 11px;
+}
+
+.icono-seccion {
+  margin-left: auto;
+  color: white;
+}
+
+/* TABLA */
 .tabla-contenedor {
   width: 100%;
   overflow-x: auto;
@@ -31,20 +154,190 @@
 
 table {
   width: 100%;
+  min-width: 650px;
+  background: white;
 }
 
+/* CABECERA DE TABLA */
+table th.mat-mdc-header-cell {
+  background: #e5effc !important;
+  color: #063b68 !important;
+  font-weight: 700;
+  border-bottom: 1px solid #cbdcf0;
+}
+
+/* CELDAS */
+table td.mat-mdc-cell {
+  color: #102f53;
+  border-bottom: 1px solid #d8e5f5;
+}
+
+table th,
+table td {
+  padding: 13px 15px;
+  font-size: 12px;
+}
+
+table tr.mat-mdc-row:hover {
+  background: #f0f6fc;
+}
+
+/* IDENTIFICADOR */
+.numero-id {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #e1efff;
+  color: #0877c9;
+  font-weight: 800;
+}
+
+/* USUARIO */
+.dato-propietario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #063b68;
+}
+
+.dato-propietario mat-icon {
+  color: #0877c9;
+  font-size: 19px;
+  width: 19px;
+  height: 19px;
+}
+
+/* ROL */
+.etiqueta-rol {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #e1efff;
+  color: #07528a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ACCIONES */
+table button[mat-icon-button] {
+  margin-right: 4px;
+}
+
+/* SIN DATOS */
 .sin-datos {
-  padding: 24px;
+  padding: 25px !important;
   text-align: center;
+  color: #64748b !important;
 }
 
-@media (max-width: 600px) {
+/* PAGINADOR */
+mat-paginator {
+  background: white;
+}
+
+
+/* ACCIONES: EDITAR Y ELIMINAR */
+:host ::ng-deep button[mat-icon-button][color="primary"] {
+  color: #0877c9 !important;
+}
+
+:host ::ng-deep button[mat-icon-button][color="warn"] {
+  color: #ff3038 !important;
+}
+
+:host ::ng-deep button[mat-icon-button][color="primary"] mat-icon {
+  color: #0877c9 !important;
+}
+
+:host ::ng-deep button[mat-icon-button][color="warn"] mat-icon {
+  color: #ff3038 !important;
+}
+
+/* BOTÓN NUEVO USUARIO */
+.encabezado-principal button[mat-flat-button] {
+  border-radius: 12px !important;
+  min-height: 44px;
+  padding: 0 22px;
+  background: linear-gradient(110deg, #0785d5, #075397) !important;
+  color: white !important;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 75, 145, 0.20);
+}
+
+.encabezado-principal button mat-icon {
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
   .contenedor {
-    padding: 12px;
+    padding: 14px 10px 25px;
   }
 
-  .encabezado {
-    align-items: flex-start;
-    flex-direction: column;
+  .encabezado-principal {
+    flex-wrap: wrap;
+  }
+
+  .encabezado-info h1 {
+    font-size: 21px;
+  }
+
+  .encabezado-principal button {
+    margin-left: auto;
+  }
+
+  .tarjeta-busqueda {
+    padding: 14px;
   }
 }
+
+
+
+/* BOTÓN NUEVO USUARIO */
+.encabezado button[mat-flat-button] {
+  border-radius: 12px !important;
+  min-height: 44px;
+  padding: 0 22px;
+  background: linear-gradient(110deg, #0785d5, #075397) !important;
+  color: white !important;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 75, 145, 0.20);
+  transition: all 0.2s ease;
+}
+
+.encabezado button[mat-flat-button] {
+  border-radius: 12px !important;
+  min-height: 44px;
+  padding: 0 22px;
+}
+
+.encabezado button mat-icon {
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+
+/* EDITAR: AZUL */
+:host ::ng-deep .mat-mdc-icon-button.mat-primary {
+  color: #0877c9 !important;
+}
+
+/* ELIMINAR: ROJO */
+:host ::ng-deep .mat-mdc-icon-button.mat-warn {
+  color: #ff3038 !important;
+}
+
+
+/* ICONO EDITAR */
+:host ::ng-deep button[mat-icon-button][color="primary"] mat-icon {
+  color: #0877c9 !important;
+}
+
+/* ICONO ELIMINAR */
+:host ::ng-deep button[mat-icon-button][color="warn"] mat-icon {
+  color: #ff3038 !important;
+}
+

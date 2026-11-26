@@ -44,6 +44,7 @@ export class UsuarioForm implements OnInit {
     nombreUsuario: ['', Validators.required],
     correo: ['', Validators.required],
     password: ['', [Validators.required, Validators.minLength(8)]],
+    rol: ['Usuario', Validators.required]
   });
 
   ngOnInit(): void {
@@ -55,6 +56,7 @@ export class UsuarioForm implements OnInit {
     this.formulario.patchValue({
       nombreUsuario: this.usuario.nombreUsuario,
       correo: this.usuario.correo,
+      rol: this.usuario.rol
     });
 
     this.formulario.get('password')?.clearValidators();

@@ -1,10 +1,16 @@
+
 <div class="contenedor">
 
-  <div class="encabezado">
+  <!-- ENCABEZADO PRINCIPAL -->
+  <header class="encabezado-principal">
 
-    <div>
+    <div class="icono-encabezado">
+      <mat-icon>medical_services</mat-icon>
+    </div>
+
+    <div class="encabezado-info">
       <h1>Gestión de veterinarios</h1>
-      <p>Administración de veterinarios registrados</p>
+      <p>Administración y seguimiento de veterinarios registrados</p>
     </div>
 
     <button mat-flat-button color="primary" (click)="nuevo()">
@@ -12,98 +18,160 @@
       Nuevo veterinario
     </button>
 
-  </div>
+  </header>
 
-  <mat-form-field appearance="outline" class="buscador">
+  <!-- BUSCADOR -->
+  <section class="tarjeta-busqueda">
 
-  <mat-label>Buscar veterinario</mat-label>
+    <div class="titulo-busqueda">
+      <mat-icon>search</mat-icon>
+      <strong>Buscar veterinarios</strong>
+    </div>
 
-  <input
-    matInput
-    placeholder="Nombre, apellido o especialidad"
-    (keyup)="buscar($event)">
+    <div class="campos-busqueda">
 
-  <mat-icon matSuffix>search</mat-icon>
+      <mat-form-field appearance="outline" class="buscador">
 
-</mat-form-field>
+        <mat-label>Buscar veterinario</mat-label>
 
-  <table mat-table [dataSource]="dataSource" class="mat-shadow-2">
+        <input
+          matInput
+          placeholder="Nombre, apellido o especialidad"
+          (keyup)="buscar($event)">
 
-  <!-- Weight Column -->
-  <ng-container matColumnDef="id">
-    <th mat-header-cell *matHeaderCellDef> Id </th>
-    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
-  </ng-container>
+        <mat-icon matSuffix>person_search</mat-icon>
 
-  <!-- Symbol Column -->
-  <ng-container matColumnDef="nombre">
-    <th mat-header-cell *matHeaderCellDef> Nombre </th>
-    <td mat-cell *matCellDef="let element"> {{element.nombre}} </td>
-  </ng-container>
+      </mat-form-field>
 
-   <!-- Symbol Column -->
-  <ng-container matColumnDef="apellido">
-    <th mat-header-cell *matHeaderCellDef> Apellido </th>
-    <td mat-cell *matCellDef="let element"> {{element.apellido}} </td>
-  </ng-container>
+    </div>
 
-  <ng-container matColumnDef="especialidad">
-    <th mat-header-cell *matHeaderCellDef> Especialidad </th>
-    <td mat-cell *matCellDef="let element"> {{element.especialidad}} </td>
-  </ng-container>
+  </section>
 
-  <ng-container matColumnDef="celular">
-    <th mat-header-cell *matHeaderCellDef> Celular </th>
-    <td mat-cell *matCellDef="let element"> {{element.celular}} </td>
-  </ng-container>
+  <!-- REGISTRO DE VETERINARIOS -->
+  <section class="tarjeta-registro">
 
-  <ng-container matColumnDef="matriculaProfesional">
-    <th mat-header-cell *matHeaderCellDef> Matrícula Profesional </th>
-    <td mat-cell *matCellDef="let element"> {{element.matriculaProfesional}} </td>
-  </ng-container>
+    <div class="titulo-seccion">
 
-  
-  <ng-container matColumnDef="acciones">
-    <th mat-header-cell *matHeaderCellDef> Acciones</th>
-    <td mat-cell *matCellDef="let element">
+      <div class="numero-seccion">01</div>
 
-  <!-- Botón editar -->
-  <button
-    mat-icon-button
-    color="primary"
-    matTooltip="Editar"
-    (click)="editar(element)">
-    <mat-icon>edit</mat-icon>
-  </button>
+      <div>
+        <h2>Registro de veterinarios</h2>
+        <p>Listado de veterinarios registrados</p>
+      </div>
 
-  <!-- Botón eliminar -->
-  <button
-    mat-icon-button
-    color="warn"
-    matTooltip="Eliminar"
-    (click)="eliminar(element)">
-    <mat-icon>delete</mat-icon>
-  </button>
+      <mat-icon class="icono-seccion">medical_services</mat-icon>
 
-</td>
-  </ng-container>
+    </div>
 
-  <tr mat-header-row *matHeaderRowDef="columnas"></tr>
-  <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
-  <tr *matNoDataRow>
-  <td colspan="8" class="sin-datos">
-    No se encontraron veterinarios.
-  </td>
-</tr>
-</table>
+    <!-- TABLA -->
+    <div class="tabla-contenedor">
 
-<mat-paginator
-  [length]="totalRegistros"
-  [pageIndex]="paginaActual"
-  [pageSize]="tamanioPagina"
-  [pageSizeOptions]="[5, 10, 20]"
-  (page)="cambiarPagina($event)"
-  showFirstLastButtons>
-</mat-paginator>
+      <table mat-table [dataSource]="dataSource">
+
+        <!-- ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let element">
+            <span class="numero-id">{{element.id}}</span>
+          </td>
+        </ng-container>
+
+        <!-- NOMBRE -->
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let element">
+            <div class="dato-propietario">
+              <mat-icon>person</mat-icon>
+              <strong>{{element.nombre}}</strong>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- APELLIDO -->
+        <ng-container matColumnDef="apellido">
+          <th mat-header-cell *matHeaderCellDef>Apellido</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.apellido}}
+          </td>
+        </ng-container>
+
+        <!-- ESPECIALIDAD -->
+        <ng-container matColumnDef="especialidad">
+          <th mat-header-cell *matHeaderCellDef>Especialidad</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.especialidad}}
+          </td>
+        </ng-container>
+
+        <!-- CELULAR -->
+        <ng-container matColumnDef="celular">
+          <th mat-header-cell *matHeaderCellDef>Celular</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.celular}}
+          </td>
+        </ng-container>
+
+        <!-- MATRÍCULA PROFESIONAL -->
+        <ng-container matColumnDef="matriculaProfesional">
+          <th mat-header-cell *matHeaderCellDef>Matrícula profesional</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.matriculaProfesional}}
+          </td>
+        </ng-container>
+
+        <!-- ACCIONES -->
+        <ng-container matColumnDef="acciones">
+
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+
+          <td mat-cell *matCellDef="let element">
+
+            <button
+              mat-icon-button
+              color="primary"
+              matTooltip="Editar veterinario"
+              (click)="editar(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+
+            <button
+              mat-icon-button
+              color="warn"
+              matTooltip="Eliminar veterinario"
+              (click)="eliminar(element)">
+              <mat-icon>delete</mat-icon>
+            </button>
+
+          </td>
+
+        </ng-container>
+
+        <!-- FILAS -->
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+
+        <!-- SIN DATOS -->
+        <tr *matNoDataRow>
+          <td colspan="7" class="sin-datos">
+            No se encontraron veterinarios.
+          </td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINADOR -->
+    <mat-paginator
+      [length]="totalRegistros"
+      [pageIndex]="paginaActual"
+      [pageSize]="tamanioPagina"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="cambiarPagina($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+
+  </section>
 
 </div>
