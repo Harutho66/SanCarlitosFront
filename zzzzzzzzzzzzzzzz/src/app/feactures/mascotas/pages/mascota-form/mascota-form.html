@@ -42,10 +42,30 @@
       <input matInput type="date" formControlName="fechaNacimiento">
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-100">
-      <mat-label>ID del propietario</mat-label>
-      <input matInput type="number" formControlName="propietarioId">
-    </mat-form-field>
+    <mat-form-field appearance="outline">
+
+  <mat-label>Seleccionar propietario</mat-label>
+
+  <mat-select formControlName="propietarioId">
+
+    @for (propietario of propietarios; track propietario.id) {
+
+      <mat-option [value]="propietario.id">
+
+        {{ propietario.nombre }}
+
+      </mat-option>
+
+    }
+
+  </mat-select>
+
+  <mat-error>
+    Debe seleccionar un propietario.
+  </mat-error>
+
+</mat-form-field>
+
 
   </form>
 

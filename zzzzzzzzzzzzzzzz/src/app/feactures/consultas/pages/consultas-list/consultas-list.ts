@@ -16,6 +16,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { TratamientosDialog } from '../tratamientos-dialog/tratamientos-dialog';
 import { Router } from '@angular/router';
+import { ConfirmarDialog } from '../../../usuarios/pages/confirmar-dialog/confirmar-dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-consulta-list',
@@ -38,7 +40,8 @@ export class ConsultasList implements OnInit {
   private consultaService = inject(ConsultaServices);
   private dialog = inject(MatDialog);
   private router = inject(Router);
-
+  private snackBar = inject(MatSnackBar);
+  
   columnas: string[] = [
     'id',
     'mascotaNombre',
@@ -114,5 +117,50 @@ export class ConsultasList implements OnInit {
     }
   });
 }
+
+ // ELIMINAR Consulta
+  eliminar(consulta: Consulta): void {
+
+    const dialogRef = this.dialog.open(ConfirmarDialog, {
+      width: '400px',
+      disableClose: true
+    });
+
+    dialogRef.afterClosed().subscribe(confirmado => {
+
+      if (confirmado) {
+
+        this.consultaService.eliminar(consulta.id).subscribe({
+
+          next: () => {
+
+            this.mensaje('Consulta eliminada correctamente');
+
+            this.listar();
+
+          },
+
+          error: () => {
+            this.mensaje('Error al eliminar la consulta');
+          }
+
+        });
+
+      }
+
+    });
+
+  }
+
+  // MENSAJES
+  private mensaje(texto: string): void {
+
+    this.snackBar.open(texto, 'Cerrar', {
+      duration: 3000,
+      horizontalPosition: 'end',
+      verticalPosition: 'top'
+    });
+
+  }
 
 }

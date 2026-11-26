@@ -63,4 +63,12 @@ obtenerPorId(id: number): Observable<Consulta> {
     dto
   );
 }
+
+ //eliminar Consulta
+
+    eliminar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+
+    }
+
 }

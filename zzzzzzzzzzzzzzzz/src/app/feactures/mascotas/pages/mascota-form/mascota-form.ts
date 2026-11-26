@@ -13,6 +13,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 
 import { Mascota } from '../../models/mascota';
+import { Propietario } from '../../../propietarios/models/propietario';
+import { PropietarioServices } from '../../../propietarios/services/propietario-services';
 
 @Component({
   selector: 'app-mascota-form',
@@ -32,8 +34,12 @@ import { Mascota } from '../../models/mascota';
 export class MascotaForm implements OnInit {
 
   private fb = inject(FormBuilder);
-
   private dialogRef = inject(MatDialogRef<MascotaForm>);
+   private propietarioServices = inject(PropietarioServices);
+
+  // Estado del formulario
+   guardando = false;
+   propietarios: Propietario[] = [];
 
   mascota = inject<Mascota | null>(MAT_DIALOG_DATA);
 
@@ -64,8 +70,24 @@ export class MascotaForm implements OnInit {
       });
 
     }
+    this.listarPropietarios();
 
   }
+
+    listarPropietarios(): void {
+    this.propietarioServices.listarPaginado({
+      pageNumber: 1,
+      pageSize: 100
+    }).subscribe({
+      next: (data) => {
+        this.propietarios = data.items;
+      },
+      error: (error) => {
+        console.error('Error al listar propietarios:', error);
+      }
+    });
+  }
+
 
   guardar(): void {
 
