@@ -79,6 +79,9 @@ export class PropietariosList {
     const consulta = {
       pageNumber: this.paginaActual + 1,
       pageSize: this.tamanioPagina,
+      nombre: this.filtro || undefined,
+      apellido: this.filtro || undefined,
+      correo: this.filtro || undefined
 };
 
     this.propietarioService.listarPaginado(consulta).subscribe({
