@@ -57,11 +57,8 @@ export class ConsultasList implements OnInit {
 
   totalRegistros = 0;
   paginaActual = 0;
-  tamanioPagina = 10;
-
-  mascotaNombre = '';
-  veterinarioNombre = '';
-  diagnostico = '';
+  tamanioPagina = 5;
+  filtro = '';
 
   ngOnInit(): void {
     this.listar();
@@ -70,12 +67,11 @@ export class ConsultasList implements OnInit {
   listar(): void {
 
     const consulta: ConsultaQuery = {
-      pageNumber: this.paginaActual + 1,
-      pageSize: this.tamanioPagina,
-      mascotaNombre: this.mascotaNombre || undefined,
-      veterinarioNombre: this.veterinarioNombre || undefined,
-      diagnostico: this.diagnostico || undefined
-    };
+  pageNumber: this.paginaActual + 1,
+  pageSize: this.tamanioPagina,
+  mascotaNombre: this.filtro || undefined,
+  veterinarioNombre: this.filtro || undefined
+};
 
     this.consultaService.listarPaginado(consulta).subscribe({
 
@@ -97,10 +93,17 @@ export class ConsultasList implements OnInit {
   this.router.navigate(['/consultas/nueva']);
 }
 
-  buscar(): void {
-    this.paginaActual = 0;
-    this.listar();
-  }
+  buscar(event: Event): void {
+
+  const valor = (event.target as HTMLInputElement).value;
+
+  this.filtro = valor.trim();
+
+  this.paginaActual = 0;
+
+  this.listar();
+
+}
 
   cambiarPagina(event: PageEvent): void {
     this.paginaActual = event.pageIndex;

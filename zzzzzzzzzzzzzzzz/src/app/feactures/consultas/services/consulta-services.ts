@@ -32,10 +32,6 @@ export class ConsultaServices {
       params = params.set('veterinarioNombre', consulta.veterinarioNombre);
     }
 
-    if (consulta.diagnostico != null) {
-      params = params.set('diagnostico', consulta.diagnostico);
-    }
-
     if (consulta.ordenarPor) {
       params = params.set('ordenarPor', consulta.ordenarPor);
     }

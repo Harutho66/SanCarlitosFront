@@ -65,7 +65,7 @@ export class MascotasList {
 
   totalRegistros = 0;
   paginaActual = 0;
-  tamanioPagina = 10;
+  tamanioPagina = 5;
   filtro = '';
 
   ngOnInit(): void {

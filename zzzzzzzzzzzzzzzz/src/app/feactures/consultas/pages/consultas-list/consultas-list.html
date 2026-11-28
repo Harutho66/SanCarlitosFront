@@ -44,7 +44,7 @@
       Nueva consulta
     </button>
   </header>
-
+  
   <!-- BUSCADOR -->
   <section class="search-panel">
 
@@ -54,50 +54,30 @@
         <span>Buscar consultas</span>
       </div>
       <span class="search-description">
-        Filtra los registros por sus datos
+        Busca por nombre de mascota o veterinario
       </span>
     </div>
 
     <div class="buscador">
 
       <mat-form-field appearance="outline">
-        <mat-label>Mascota</mat-label>
+
+        <mat-label>Buscar consulta</mat-label>
+
         <input
           matInput
-          [(ngModel)]="mascotaNombre"
-          placeholder="Nombre de mascota">
-        <mat-icon matPrefix>pets</mat-icon>
-      </mat-form-field>
+          placeholder="Nombre de mascota o veterinario"
+          [(ngModel)]="filtro"
+          (keyup)="buscar($event)">
 
-      <mat-form-field appearance="outline">
-        <mat-label>Veterinario</mat-label>
-        <input
-          matInput
-          [(ngModel)]="veterinarioNombre"
-          placeholder="Nombre de veterinario">
-        <mat-icon matPrefix>person</mat-icon>
-      </mat-form-field>
+        <mat-icon matSuffix>search</mat-icon>
 
-      <mat-form-field appearance="outline">
-        <mat-label>Diagnóstico</mat-label>
-        <input
-          matInput
-          [(ngModel)]="diagnostico"
-          placeholder="Buscar diagnóstico">
-        <mat-icon matPrefix>assignment</mat-icon>
       </mat-form-field>
-
-      <button
-        mat-flat-button
-        color="primary"
-        class="search-button"
-        (click)="buscar()">
-        <mat-icon>search</mat-icon>
-        Buscar
-      </button>
 
     </div>
+
   </section>
+
 
   <!-- TABLA DE CONSULTAS -->
   <section class="table-panel">
@@ -188,33 +168,36 @@
 
         <!-- ACCIONES -->
         <ng-container matColumnDef="acciones">
+
           <th mat-header-cell *matHeaderCellDef>Acciones</th>
 
           <td mat-cell *matCellDef="let consulta">
+
+            <!-- VER TRATAMIENTOS -->
             <button
               mat-icon-button
               color="primary"
               class="detail-button"
               (click)="verTratamientos(consulta)"
               aria-label="Ver tratamientos">
-
               <mat-icon>medical_services</mat-icon>
-
             </button>
 
+            <!-- ELIMINAR -->
             <button
               mat-icon-button
               color="warn"
               class="delete-button"
               (click)="eliminar(consulta)"
               aria-label="Eliminar consulta">
-
               <mat-icon>delete</mat-icon>
-
             </button>
 
           </td>
+
         </ng-container>
+
+
 
         <!-- FILAS -->
         <tr mat-header-row *matHeaderRowDef="columnas"></tr>

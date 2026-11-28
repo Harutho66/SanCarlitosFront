@@ -52,17 +52,21 @@ export class UsuariosList implements OnInit {
 
   totalRegistros = 0;
   paginaActual = 0;
-  tamanioPagina = 10;
+  tamanioPagina = 5;
+  filtro = '';
 
   ngOnInit(): void {
     this.listar();
   }
 
-  listar(): void {
+ listar(): void {
 
   const consulta = {
     pageNumber: this.paginaActual + 1,
-    pageSize: this.tamanioPagina
+    pageSize: this.tamanioPagina,
+    nombreUsuario: this.filtro || undefined,
+    correo: this.filtro || undefined,
+    rol: this.filtro || undefined
   };
 
   this.usuarioServices.listarPaginado(consulta).subscribe({
@@ -87,22 +91,21 @@ export class UsuariosList implements OnInit {
 
 }
 
-  buscar(event: Event): void {
+ buscar(event: Event): void {
 
-    const valor = (event.target as HTMLInputElement).value;
+  const valor = (event.target as HTMLInputElement).value;
 
-    this.dataSource.filter = valor.trim().toLowerCase();
+  this.filtro = valor.trim();
 
-  }
-
-  cambiarPagina(event: PageEvent): void {
-
-  this.paginaActual = event.pageIndex;
-
-  this.tamanioPagina = event.pageSize;
+  this.paginaActual = 0;
 
   this.listar();
 
+}
+cambiarPagina(event: PageEvent): void {
+  this.paginaActual = event.pageIndex;
+  this.tamanioPagina = event.pageSize;
+  this.listar();
 }
 
   nuevo(): void {

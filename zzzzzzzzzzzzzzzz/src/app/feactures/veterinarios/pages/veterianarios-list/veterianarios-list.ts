@@ -14,6 +14,7 @@ import { ConfirmarDialog } from '../confirmar-dialog/confirmar-dialog';
 import { VeterinarioForm } from '../veterinario-form/veterinario-form';
 import { Veterinario } from '../../models/veterinario';
 import { VeterinarioServices } from '../../services/veterinario-services';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-veterinario-list',
@@ -29,7 +30,9 @@ import { VeterinarioServices } from '../../services/veterinario-services';
     MatPaginatorModule,
     MatSortModule,
     MatSnackBarModule,
-    MatTooltipModule
+    MatTooltipModule,
+    CommonModule,
+    FormsModule,
   ],
   templateUrl: './veterianarios-list.html',
   styleUrl: './veterianarios-list.css'
@@ -54,57 +57,49 @@ export class VeterinariosList implements OnInit {
 
   totalRegistros = 0;
   paginaActual = 0;
-  tamanioPagina = 10;
+  tamanioPagina = 5;
+  filtro = '';
 
   ngOnInit(): void {
     this.listar();
   }
 
-  listar(): void {
-
+ listar() {
   const consulta = {
-    pageNumber: this.paginaActual + 1,
-    pageSize: this.tamanioPagina
-  };
+  pageNumber: this.paginaActual + 1,
+  pageSize: this.tamanioPagina,
+  nombreUsuario: this.filtro || undefined,
+  correo: this.filtro || undefined,
+  rol: this.filtro || undefined
+};
 
   this.veterinarioServices.listarPaginado(consulta).subscribe({
-
-    next: (respuesta) => {
-
+    next: respuesta => {
       this.dataSource.data = respuesta.items;
-
       this.totalRegistros = respuesta.totalCount;
-
       this.paginaActual = respuesta.pageNumber - 1;
-
       this.tamanioPagina = respuesta.pageSize;
-
     },
-
-    error: () => {
-      this.mensaje('Error al cargar los veterinarios');
-    }
-
+    error: () => this.mensaje('Error al cargar los veterinarios')
   });
-
 }
 
-  buscar(event: Event): void {
+buscar(event: Event): void {
 
-    const valor = (event.target as HTMLInputElement).value;
+  const valor = (event.target as HTMLInputElement).value;
 
-    this.dataSource.filter = valor.trim().toLowerCase();
+  this.filtro = valor.trim();
 
-  }
-
-  cambiarPagina(event: PageEvent): void {
-
-  this.paginaActual = event.pageIndex;
-
-  this.tamanioPagina = event.pageSize;
+  this.paginaActual = 0;
 
   this.listar();
 
+}
+
+cambiarPagina(event: PageEvent): void {
+  this.paginaActual = event.pageIndex;
+  this.tamanioPagina = event.pageSize;
+  this.listar();
 }
 
   nuevo(): void {
