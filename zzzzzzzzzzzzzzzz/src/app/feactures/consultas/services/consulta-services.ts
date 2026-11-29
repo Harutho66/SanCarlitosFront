@@ -1,6 +1,6 @@
 
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { Consulta } from '../models/consulta';
@@ -8,9 +8,7 @@ import { Paginacion } from '../../../core/models/paginacion';
 import { ConsultaQuery } from '../models/consulta-query';
 import { environment } from '../../../../environments/environmen';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class ConsultaServices {
 
   private http = inject(HttpClient);
