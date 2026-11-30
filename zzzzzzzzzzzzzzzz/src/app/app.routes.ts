@@ -1,5 +1,11 @@
 
 import { Routes } from '@angular/router';
+import { AccesoDenegadoComponent } from './core/pages/acceso-denegado/acceso-denegado';
+import { Login } from './core/pages/login/login';
+import { Inicio } from './core/pages/inicio/inicio';
+import { authGuard } from './core/guards/auth-guard';
+import { Administracion } from './core/pages/administracion/administracion';
+import { roleGuard } from './core/guards/role-guard';
 
 export const routes: Routes = [
 
@@ -43,6 +49,54 @@ export const routes: Routes = [
     loadComponent: () => import(
       './feactures/consultas/pages/consultas-list/consultas-list'
     ).then(c => c.ConsultasList)
+  },
+
+  // LOGIN
+  {
+    path: 'login',
+    component: Login
+  },
+
+  // INICIO: USUARIOS AUTENTICADOS
+  {
+    path: 'inicio',
+    component: Inicio,
+    canActivate: [authGuard]
+  },
+
+  // ADMINISTRACIÓN: SOLO ADMINISTRADOR
+  {
+    path: 'administracion',
+    component: Administracion,
+
+    canActivate: [
+      authGuard,
+      roleGuard
+    ],
+
+    data: {
+      roles: ['Administrador']
+    }
+
+  },
+
+  // ACCESO DENEGADO
+  {
+    path: 'acceso-denegado',
+    component: AccesoDenegadoComponent
+  },
+
+  // RUTA INICIAL
+  {
+    path: '',
+    redirectTo: 'login',
+    pathMatch: 'full'
+  },
+
+  // RUTA NO ENCONTRADA
+  {
+    path: '**',
+    redirectTo: 'login'
   },
 
   {
