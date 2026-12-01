@@ -1,96 +1,151 @@
+
 <div class="login-container">
 
   <div class="login-card">
 
-    <div class="login-header">
+    <!-- LADO IZQUIERDO: MASCOTAS -->
+    <div class="login-image">
 
-      <h1>VeterinariaAPI</h1>
+      <img
+        src="/mascotas-login.png"
+        alt="Perro y gato de San Carlitos"
+      >
 
-      <p>Iniciar sesión en el sistema</p>
+      <div class="image-overlay">
+        <div class="paw-icon">🐾</div>
+
+        <h2>Cuidamos a quienes<br>más amas</h2>
+
+        <p>El bienestar de tus mascotas es nuestra prioridad.</p>
+      </div>
 
     </div>
 
-    <form
-      [formGroup]="formulario"
-      (ngSubmit)="iniciarSesion()"
+    <!-- LADO DERECHO: FORMULARIO -->
+    <div class="login-content">
+
+      
+<div class="login-header">
+
+  <div class="brand-logo">
+    <img
+      src="/logo-san-carlitos.png"
+      alt="Símbolo veterinario San Carlitos"
     >
+  </div>
 
-      <div class="form-group">
+  <h1>San Carlitos</h1>
 
-        <label for="nombreUsuario">
-          Nombre de usuario
-        </label>
+  <div class="brand-subtitle">
+    <span></span>
+    <p>Sistema Veterinario</p>
+    <span></span>
+  </div>
 
-        <input
-          id="nombreUsuario"
-          type="text"
-          formControlName="nombreUsuario"
-          placeholder="Ingrese su usuario"
-          autocomplete="username"
-        >
+  <p class="welcome">
+    Iniciar sesión en el sistema
+  </p>
 
-        @if (
-          formulario.controls.nombreUsuario.touched &&
-          formulario.controls.nombreUsuario.invalid
-        ) {
+</div>
 
-          <small class="error">
-            El nombre de usuario es obligatorio.
-          </small>
 
-        }
-
-      </div>
-
-      <div class="form-group">
-
-        <label for="password">
-          Contraseña
-        </label>
-
-        <input
-          id="password"
-          type="password"
-          formControlName="password"
-          placeholder="Ingrese su contraseña"
-          autocomplete="current-password"
-        >
-
-        @if (
-          formulario.controls.password.touched &&
-          formulario.controls.password.invalid
-        ) {
-
-          <small class="error">
-            La contraseña es obligatoria.
-          </small>
-
-        }
-
-      </div>
-
-      @if (mensajeError) {
-
-        <div class="alert-error">
-          {{ mensajeError }}
-        </div>
-
-      }
-
-      <button
-        type="submit"
-        [disabled]="cargando"
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="iniciarSesion()"
       >
 
-        @if (cargando) {
-          Iniciando sesión...
-        } @else {
-          Iniciar sesión
+        <!-- USUARIO -->
+        <div class="form-group">
+
+          <label for="nombreUsuario">
+            <img
+              src="/usuario.png"
+              alt="Usuario"
+              class="field-icon"
+            >
+            Nombre de usuario
+          </label>
+
+          <input
+            id="nombreUsuario"
+            type="text"
+            formControlName="nombreUsuario"
+            placeholder="Ingrese su usuario"
+            autocomplete="username"
+          >
+
+          @if (
+            formulario.controls.nombreUsuario.touched &&
+            formulario.controls.nombreUsuario.invalid
+          ) {
+            <small class="error">
+              El nombre de usuario es obligatorio.
+            </small>
+          }
+
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div class="form-group">
+
+          <label for="password">
+            <img
+              src="/candado.png"
+              alt="Contraseña"
+              class="field-icon"
+            >
+            Contraseña
+          </label>
+
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Ingrese su contraseña"
+            autocomplete="current-password"
+          >
+
+          @if (
+            formulario.controls.password.touched &&
+            formulario.controls.password.invalid
+          ) {
+            <small class="error">
+              La contraseña es obligatoria.
+            </small>
+          }
+
+        </div>
+
+        <!-- MENSAJE DE ERROR -->
+        @if (mensajeError) {
+          <div class="alert-error">
+            {{ mensajeError }}
+          </div>
         }
 
-      </button>
+        <!-- BOTÓN -->
+        <button
+          type="submit"
+          [disabled]="cargando"
+        >
 
-    </form>
+          @if (cargando) {
+            Iniciando sesión...
+          } @else {
+            <span>➜</span>
+            Iniciar sesión
+          }
+
+        </button>
+
+      </form>
+
+      <div class="login-footer">
+        <span>🐾</span>
+        <p>Bienvenido a San Carlitos</p>
+      </div>
+
+    </div>
 
   </div>
 
