@@ -1,9 +1,9 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environmen';
 import { AuthResponse, AuthSession, LoginRequest } from '../models/auth.models';
-
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +13,8 @@ export class AuthService {
   private readonly apiUrl = environment.apiUrl;
 
   private readonly storageKey = 'veterinaria_auth_session';
+
+  private readonly router = inject(Router);
 
   private readonly sessionSignal = signal<AuthSession | null>(
     this.obtenerSesionAlmacenada()
@@ -138,22 +140,26 @@ export class AuthService {
   logout(): void {
 
     if (typeof window !== 'undefined') {
-
       sessionStorage.removeItem(this.storageKey);
-
     }
 
     this.sessionSignal.set(null);
+
+    this.router.navigateByUrl('/login');
   }
 
   // DETERMINAR PÁGINA INICIAL SEGÚN ROL
-  obtenerRutaInicial(): string {
+obtenerRutaInicial(): string {
 
-    if (this.tieneRol('Administrador')) {
-      return '/administracion';
-    }
-
-    return '/inicio';
+  if (this.tieneRol('Administrador')) {
+    return '/administracion';
   }
+
+  if (this.obtenerRol()?.toLowerCase() === 'usuario') {
+    return '/mascotas';
+  }
+
+  return '/login';
+}
 
 }
