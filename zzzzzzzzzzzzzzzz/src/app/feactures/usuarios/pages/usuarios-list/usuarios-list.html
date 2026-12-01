@@ -1,41 +1,12 @@
 <div class="contenedor">
 
-  <!-- BARRA SUPERIOR SAN CARLITOS -->
-<header class="brand-bar">
-  <div class="brand-left">
-    <div class="brand-logo">
-      <mat-icon>pets</mat-icon>
-    </div>
-
-    <div class="brand-name">
-      <h2>SanCarlitos</h2>
-      <span>Sistema Veterinario</span>
-    </div>
-
-    <div class="brand-divider"></div>
-
-    <div class="brand-medical-icon">
-      <mat-icon>medical_services</mat-icon>
-    </div>
-  </div>
-</header>
-
   <!-- ENCABEZADO PRINCIPAL -->
   <header class="encabezado-principal">
-
-    <div class="icono-encabezado">
-      <mat-icon>manage_accounts</mat-icon>
-    </div>
 
     <div class="encabezado-info">
       <h1>Gestión de usuarios</h1>
       <p>Administración y seguimiento de usuarios registrados</p>
     </div>
-
-    <button mat-flat-button color="primary" (click)="nuevo()">
-      <mat-icon>add</mat-icon>
-      Nuevo usuario
-    </button>
 
   </header>
 
@@ -61,6 +32,16 @@
         <mat-icon matSuffix>person_search</mat-icon>
 
       </mat-form-field>
+
+      <button
+        mat-flat-button
+        class="btn-nuevo-usuario"
+        (click)="nuevo()">
+
+        <mat-icon>add</mat-icon>
+        Nuevo usuario
+
+      </button>
 
     </div>
 
@@ -99,7 +80,7 @@
         <ng-container matColumnDef="nombreUsuario">
           <th mat-header-cell *matHeaderCellDef>Nombre de usuario</th>
           <td mat-cell *matCellDef="let element">
-            <div class="dato-propietario">
+            <div class="dato-usuario">
               <mat-icon>person</mat-icon>
               <strong>{{element.nombreUsuario}}</strong>
             </div>
@@ -132,6 +113,7 @@
             <button
               mat-icon-button
               color="primary"
+              class="btn-editar"
               matTooltip="Editar usuario"
               (click)="editar(element)">
               <mat-icon>edit</mat-icon>
@@ -140,6 +122,7 @@
             <button
               mat-icon-button
               color="warn"
+              class="btn-eliminar"
               matTooltip="Eliminar usuario"
               (click)="eliminar(element)">
               <mat-icon>delete</mat-icon>

@@ -10,225 +10,170 @@
   box-sizing: border-box;
 }
 
-
-/* =========================================
-   BARRA SUPERIOR SAN CARLITOS
-========================================= */
-
-.brand-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 16px;
-  margin-bottom: 22px;
-  background: white;
-  border: 1px solid #d3e1f3;
-  border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(9, 47, 85, .06);
-}
-
-.brand-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-logo {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  background: linear-gradient(145deg, #0876c9, #00345f);
-  border-radius: 10px;
-}
-
-.brand-logo mat-icon {
-  font-size: 27px;
-  width: 27px;
-  height: 27px;
-}
-
-.brand-name h2 {
-  margin: 0;
-  color: #092e55;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.brand-name span {
-  display: block;
-  margin-top: 3px;
-  color: #7188a5;
-  font-size: 10px;
-}
-
-.brand-divider {
-  width: 1px;
-  height: 35px;
-  background: #dce7f4;
-  margin: 0 5px;
-}
-
-.brand-medical-icon {
-  display: flex;
-  align-items: center;
-  color: #0873c5;
-}
-
-@media (max-width: 600px) {
-  .brand-bar {
-    padding: 10px;
-  }
-
-  .brand-name h2 {
-    font-size: 14px;
-  }
-
-  .brand-divider,
-  .brand-medical-icon {
-    display: none;
-  }
-}
-
-
-/* CONTENEDOR */
+/* CONTENEDOR PRINCIPAL */
 .contenedor {
-  width: 100%;
   max-width: 1500px;
   margin: 0 auto;
-  padding: 18px 16px 35px;
+  padding: 22px 36px 40px;
 }
 
-/* ENCABEZADO */
+/* ENCABEZADO CON IMAGEN */
 .encabezado-principal {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  min-height: unset;
+  aspect-ratio: 5.33 / 1;
+  padding: 25px 35px;
+  margin-bottom: 20px;
+
+  background-image: url('/encabezado.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 13px;
+  overflow: hidden;
 }
 
-.icono-encabezado {
-  width: 56px;
-  height: 56px;
-  min-width: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #063b68, #0877c9);
-  color: white;
-}
-
-.icono-encabezado mat-icon {
-  font-size: 30px;
-  width: 30px;
-  height: 30px;
+.encabezado-info {
+  max-width: 550px;
 }
 
 .encabezado-info h1 {
-  margin: 0;
-  font-size: 26px;
+  margin: 0 0 8px;
+  font-size: 38px;
   font-weight: 800;
-  color: #063b68;
+  color: #073b70;
 }
 
 .encabezado-info p {
-  margin: 3px 0 0;
-  color: #64748b;
-  font-size: 13px;
+  margin: 0;
+  color: #075397;
+  font-size: 16px;
+  font-weight: 600;
 }
 
-.encabezado-principal button {
-  margin-left: auto;
-  flex-shrink: 0;
-  border-radius: 25px;
-  padding: 8px 20px;
-  background: #0877c9;
-  color: white;
-  font-weight: 700;
-}
-
-/* BUSCADOR */
+/* TARJETA DE BÚSQUEDA */
 .tarjeta-busqueda {
   background: white;
-  padding: 18px;
-  border: 1px solid #cfe0f5;
+  border: 1px solid #d0e0f3;
   border-radius: 12px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 12px rgba(16, 47, 83, 0.06);
+  padding: 10px 16px 0;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(24, 65, 110, 0.06);
 }
 
 .titulo-busqueda {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  color: #063b68;
+  gap: 9px;
+  margin-bottom: 3px;
+  color: #073b70;
+  font-size: 13px;
 }
 
 .titulo-busqueda mat-icon {
-  color: #0877c9;
+  color: #0785d5;
+  font-size: 20px;
+}
+
+.campos-busqueda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .buscador {
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  margin-bottom: -8px;
 }
 
-/* REGISTRO */
+.buscador ::ng-deep .mat-mdc-text-field-wrapper {
+  background: white;
+  border-radius: 5px;
+}
+
+.buscador ::ng-deep .mat-mdc-form-field-icon-suffix {
+  color: #075397;
+}
+
+/* BOTÓN NUEVO USUARIO */
+.btn-nuevo-usuario {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #0785d5, #003b70);
+  color: white !important;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 3px 8px rgba(0, 65, 120, 0.16);
+  white-space: nowrap;
+
+  position: relative;
+  top: -8px;
+}
+
+.btn-nuevo-usuario mat-icon {
+  font-size: 21px;
+  vertical-align: middle;
+}
+
+/* TARJETA DE REGISTRO */
 .tarjeta-registro {
   background: white;
-  padding: 0;
+  border: 1px solid #d0e0f3;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(16, 47, 83, 0.07);
+  box-shadow: 0 4px 14px rgba(24, 65, 110, 0.07);
 }
 
-/* BARRA AZUL */
+/* ENCABEZADO AZUL DE LA TABLA */
 .titulo-seccion {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 15px 18px;
-  margin: 0;
-  background: linear-gradient(110deg, #063b68, #075b91);
+  gap: 11px;
+  padding: 13px 15px;
+  min-height: 65px;
+  background: linear-gradient(100deg, #063b68, #07558e);
   color: white;
 }
 
 .numero-seccion {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 7px;
   background: #0785d5;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.titulo-seccion h2 {
+  margin: 0 0 4px;
   color: white;
   font-size: 14px;
   font-weight: 800;
 }
 
-.titulo-seccion h2 {
-  margin: 0;
-  color: white;
-  font-size: 17px;
-  font-weight: 700;
-}
-
 .titulo-seccion p {
-  margin: 4px 0 0;
-  color: #e0efff;
-  font-size: 11px;
+  margin: 0;
+  color: #d8eaff;
+  font-size: 10px;
 }
 
 .icono-seccion {
   margin-left: auto;
   color: white;
+  font-size: 23px;
 }
 
-/* TABLA */
+/* CONTENEDOR DE TABLA */
 .tabla-contenedor {
   width: 100%;
   overflow-x: auto;
@@ -236,130 +181,148 @@
 
 table {
   width: 100%;
-  min-width: 650px;
   background: white;
+  border-collapse: collapse;
 }
 
-/* CABECERA DE TABLA */
-table th.mat-mdc-header-cell {
-  background: #e5effc !important;
-  color: #063b68 !important;
+/* ENCABEZADOS */
+table th {
+  background: #e5effd;
+  color: #073b70;
+  font-size: 11px;
   font-weight: 700;
+  padding: 13px 14px;
+  white-space: nowrap;
   border-bottom: 1px solid #cbdcf0;
 }
 
 /* CELDAS */
-table td.mat-mdc-cell {
-  color: #102f53;
-  border-bottom: 1px solid #d8e5f5;
+table td {
+  color: #294867;
+  font-size: 11px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #dce7f3;
+  white-space: nowrap;
 }
 
-table th,
-table td {
-  padding: 13px 15px;
-  font-size: 12px;
+table tr.mat-mdc-row {
+  background: white;
+  transition: background 0.2s ease;
 }
 
 table tr.mat-mdc-row:hover {
-  background: #f0f6fc;
+  background: #f1f7ff;
+}
+
+table tr.mat-mdc-row:last-child td {
+  border-bottom: 1px solid #dce7f3;
 }
 
 /* IDENTIFICADOR */
 .numero-id {
-  display: inline-block;
-  padding: 6px 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 27px;
+  padding: 0 7px;
   border-radius: 6px;
   background: #e1efff;
-  color: #0877c9;
-  font-weight: 800;
+  color: #075397;
+  font-weight: 700;
 }
 
-/* USUARIO */
-.dato-propietario {
+/* NOMBRE DE USUARIO */
+.dato-usuario {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #063b68;
+  color: #073b70;
 }
 
-.dato-propietario mat-icon {
-  color: #0877c9;
+.dato-usuario mat-icon {
+  color: #0785d5;
   font-size: 19px;
   width: 19px;
   height: 19px;
 }
 
-/* ROL */
+.dato-usuario strong {
+  font-weight: 700;
+}
+
+/* ETIQUETA DE ROL */
 .etiqueta-rol {
   display: inline-block;
-  padding: 6px 12px;
-  border-radius: 20px;
+  padding: 5px 10px;
+  border-radius: 6px;
   background: #e1efff;
-  color: #07528a;
+  color: #075397;
   font-size: 11px;
   font-weight: 700;
 }
 
 /* ACCIONES */
-table button[mat-icon-button] {
+table td button {
+  width: 34px;
+  height: 34px;
   margin-right: 4px;
 }
 
-/* SIN DATOS */
+:host ::ng-deep .btn-editar {
+  color: #0877c9 !important;
+}
+
+:host ::ng-deep .btn-eliminar {
+  color: #e04444 !important;
+}
+
+:host ::ng-deep .btn-editar mat-icon {
+  color: #0877c9 !important;
+}
+
+:host ::ng-deep .btn-eliminar mat-icon {
+  color: #e04444 !important;
+}
+
+/* SIN REGISTROS */
 .sin-datos {
   padding: 25px !important;
   text-align: center;
-  color: #64748b !important;
+  color: #71869e;
+  font-size: 13px;
 }
 
 /* PAGINADOR */
 mat-paginator {
   background: white;
+  color: #294867;
+  border-top: 1px solid #dce7f3;
+  font-size: 11px;
 }
 
-
-/* ACCIONES: EDITAR Y ELIMINAR */
-:host ::ng-deep button[mat-icon-button][color="primary"] {
-  color: #0877c9 !important;
-}
-
-:host ::ng-deep button[mat-icon-button][color="warn"] {
-  color: #ff3038 !important;
-}
-
-:host ::ng-deep button[mat-icon-button][color="primary"] mat-icon {
-  color: #0877c9 !important;
-}
-
-:host ::ng-deep button[mat-icon-button][color="warn"] mat-icon {
-  color: #ff3038 !important;
-}
-
-/* BOTÓN NUEVO USUARIO */
-
-.encabezado-principal button {
-  min-height: 40px;
-  padding: 0 17px !important;
-  border-radius: 9px !important;
-  background: linear-gradient(110deg, #0875c5, #06345e) !important;
-  color: white !important;
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: 0 3px 9px rgba(4, 49, 88, .18) !important;
-}
-
-.encabezado-principal button:hover {
-  background: #062c50 !important;
-}
-
-.encabezado-principal button mat-icon {
-  margin-right: 5px;
+mat-paginator ::ng-deep .mat-mdc-paginator-container {
+  min-height: 51px;
 }
 
 /* RESPONSIVE */
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .contenedor {
-    padding: 14px 10px 25px;
+    padding: 20px;
+  }
+
+  .tabla-contenedor {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 650px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contenedor {
+    padding: 14px;
   }
 
   .encabezado-principal {
@@ -367,63 +330,22 @@ mat-paginator {
   }
 
   .encabezado-info h1 {
-    font-size: 21px;
+    font-size: 20px;
   }
 
-  .encabezado-principal button {
-    margin-left: auto;
+  .buscador {
+    max-width: 100%;
   }
 
   .tarjeta-busqueda {
-    padding: 14px;
+    padding: 14px 12px 4px;
+  }
+
+  .campos-busqueda {
+    flex-wrap: wrap;
+  }
+
+  .btn-nuevo-usuario {
+    width: 100%;
   }
 }
-
-
-
-/* BOTÓN NUEVO USUARIO */
-.encabezado button[mat-flat-button] {
-  border-radius: 12px !important;
-  min-height: 44px;
-  padding: 0 22px;
-  background: linear-gradient(110deg, #0785d5, #075397) !important;
-  color: white !important;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 4px 10px rgba(0, 75, 145, 0.20);
-  transition: all 0.2s ease;
-}
-
-.encabezado button[mat-flat-button] {
-  border-radius: 12px !important;
-  min-height: 44px;
-  padding: 0 22px;
-}
-
-.encabezado button mat-icon {
-  margin-right: 5px;
-  vertical-align: middle;
-}
-
-
-/* EDITAR: AZUL */
-:host ::ng-deep .mat-mdc-icon-button.mat-primary {
-  color: #0877c9 !important;
-}
-
-/* ELIMINAR: ROJO */
-:host ::ng-deep .mat-mdc-icon-button.mat-warn {
-  color: #ff3038 !important;
-}
-
-
-/* ICONO EDITAR */
-:host ::ng-deep button[mat-icon-button][color="primary"] mat-icon {
-  color: #0877c9 !important;
-}
-
-/* ICONO ELIMINAR */
-:host ::ng-deep button[mat-icon-button][color="warn"] mat-icon {
-  color: #ff3038 !important;
-}
-

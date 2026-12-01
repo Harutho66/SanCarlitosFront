@@ -1,54 +1,26 @@
 <div class="contenedor">
 
-  <!-- BARRA SUPERIOR SAN CARLITOS -->
-<header class="brand-bar">
-  <div class="brand-left">
-    <div class="brand-logo">
-      <mat-icon>pets</mat-icon>
-    </div>
-
-    <div class="brand-name">
-      <h2>SanCarlitos</h2>
-      <span>Sistema Veterinario</span>
-    </div>
-
-    <div class="brand-divider"></div>
-
-    <div class="brand-medical-icon">
-      <mat-icon>medical_services</mat-icon>
-    </div>
-  </div>
-</header>
-
-  <!-- ENCABEZADO PRINCIPAL -->
+  <!-- ENCABEZADO PRINCIPAL CON IMAGEN -->
   <header class="encabezado-principal">
-
-    <div class="icono-encabezado">
-      <mat-icon>people</mat-icon>
-    </div>
 
     <div class="encabezado-info">
       <h1>Gestión de propietarios</h1>
       <p>Administración y seguimiento de propietarios registrados</p>
     </div>
 
-    <button mat-flat-button color="primary" (click)="nuevo()">
-      <mat-icon>add</mat-icon>
-      Nuevo propietario
-    </button>
-
   </header>
 
-   <!-- BUSCADOR -->
+  <!-- BUSCADOR -->
   <section class="tarjeta-busqueda">
 
     <div class="titulo-busqueda">
       <mat-icon>search</mat-icon>
-      <strong>Buscar Propietarios</strong>
+      <strong>Buscar propietarios</strong>
     </div>
 
     <div class="campos-busqueda">
 
+      <!-- BUSCADOR -->
       <mat-form-field appearance="outline" class="buscador">
 
         <mat-label>Buscar propietario</mat-label>
@@ -59,9 +31,20 @@
           [(ngModel)]="filtro"
           (keyup)="buscar($event)">
 
-        <mat-icon matSuffix>pets</mat-icon>
+        <mat-icon matSuffix>person</mat-icon>
 
       </mat-form-field>
+
+      <!-- BOTÓN NUEVO PROPIETARIO -->
+      <button
+        mat-flat-button
+        class="btn-nuevo-propietario"
+        (click)="nuevo()">
+
+        <mat-icon>add</mat-icon>
+        Nuevo propietario
+
+      </button>
 
     </div>
 

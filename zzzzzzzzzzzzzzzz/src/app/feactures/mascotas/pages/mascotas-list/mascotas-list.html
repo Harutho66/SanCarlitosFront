@@ -1,43 +1,14 @@
 <div class="contenedor">
 
-  <!-- BARRA SUPERIOR SAN CARLITOS -->
-<header class="brand-bar">
-  <div class="brand-left">
-    <div class="brand-logo">
-      <mat-icon>pets</mat-icon>
-    </div>
-
-    <div class="brand-name">
-      <h2>SanCarlitos</h2>
-      <span>Sistema Veterinario</span>
-    </div>
-
-    <div class="brand-divider"></div>
-
-    <div class="brand-medical-icon">
-      <mat-icon>medical_services</mat-icon>
-    </div>
-  </div>
-</header>
-
   <!-- ENCABEZADO PRINCIPAL -->
-  <header class="encabezado-principal">
+<header class="encabezado-principal">
 
-    <div class="icono-encabezado">
-      <mat-icon>pets</mat-icon>
-    </div>
+  <div class="encabezado-info">
+    <h1>Gestión de mascotas</h1>
+    <p>Administración y seguimiento de mascotas registradas</p>
+  </div>
 
-    <div class="encabezado-info">
-      <h1>Gestión de mascotas</h1>
-      <p>Administración y seguimiento de mascotas registradas</p>
-    </div>
-
-    <button mat-flat-button color="primary" (click)="nuevo()">
-      <mat-icon>add</mat-icon>
-      Nueva mascota
-    </button>
-
-  </header>
+</header>
 
   <!-- BUSCADOR -->
   <section class="tarjeta-busqueda">
@@ -47,23 +18,35 @@
       <strong>Buscar mascotas</strong>
     </div>
 
-    <div class="campos-busqueda">
+   <div class="campos-busqueda">
 
-      <mat-form-field appearance="outline" class="buscador">
+  <!-- BUSCADOR -->
+  <mat-form-field appearance="outline" class="buscador">
 
-        <mat-label>Buscar mascota</mat-label>
+    <mat-label>Buscar mascota</mat-label>
 
-        <input
-          matInput
-          placeholder="Nombre, especie o propietario"
-          [(ngModel)]="filtro"
-          (keyup)="buscar($event)">
+    <input
+      matInput
+      placeholder="Nombre, especie o propietario"
+      [(ngModel)]="filtro"
+      (keyup)="buscar($event)">
 
-        <mat-icon matSuffix>pets</mat-icon>
+    <mat-icon matSuffix>pets</mat-icon>
 
-      </mat-form-field>
+  </mat-form-field>
 
-    </div>
+  <!-- BOTÓN NUEVA MASCOTA -->
+  <button
+    mat-flat-button
+    class="btn-nueva-mascota"
+    (click)="nuevo()">
+
+    <mat-icon>add</mat-icon>
+    Nueva mascota
+
+  </button>
+
+</div>
 
   </section>
 
