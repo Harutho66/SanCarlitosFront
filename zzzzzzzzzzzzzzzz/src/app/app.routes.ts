@@ -1,83 +1,22 @@
-
 import { Routes } from '@angular/router';
+
+// COMPONENTES PRINCIPALES
 import { AccesoDenegadoComponent } from './core/pages/acceso-denegado/acceso-denegado';
 import { Login } from './core/pages/login/login';
-import { Inicio } from './core/pages/inicio/inicio';
+
+// GUARDS
 import { authGuard } from './core/guards/auth-guard';
-import { Administracion } from './core/pages/administracion/administracion';
 import { roleGuard } from './core/guards/role-guard';
 
+// LAYOUT PRINCIPAL
+import { Navbar } from './core/components/navbar/navbar';
+
 export const routes: Routes = [
-
-  {
-    path: 'mascotas',
-    loadComponent: () => import(
-      './feactures/mascotas/pages/mascotas-list/mascotas-list'
-    ).then(m => m.MascotasList)
-  },
-
-  {
-    path: 'propietarios',
-    loadComponent: () => import(
-      './feactures/propietarios/pages/propietarios-list/propietarios-list'
-    ).then(p => p.PropietariosList)
-  },
-
-  {
-    path: 'veterinarios',
-    loadComponent: () => import(
-      './feactures/veterinarios/pages/veterianarios-list/veterianarios-list'
-    ).then(v => v.VeterinariosList)
-  },
-
-  {
-    path: 'usuarios',
-    loadComponent: () => import(
-      './feactures/usuarios/pages/usuarios-list/usuarios-list'
-    ).then(u => u.UsuariosList)
-  },
-
-   {
-  path: 'consultas/nueva',
-  loadComponent: () => import(
-    './feactures/consultas/pages/consulta-form/consulta-form'
-  ).then(c => c.ConsultaForm)
-},
-
-  {
-    path: 'consultas',
-    loadComponent: () => import(
-      './feactures/consultas/pages/consultas-list/consultas-list'
-    ).then(c => c.ConsultasList)
-  },
 
   // LOGIN
   {
     path: 'login',
     component: Login
-  },
-
-  // INICIO: USUARIOS AUTENTICADOS
-  {
-    path: 'inicio',
-    component: Inicio,
-    canActivate: [authGuard]
-  },
-
-  // ADMINISTRACIÓN: SOLO ADMINISTRADOR
-  {
-    path: 'administracion',
-    component: Administracion,
-
-    canActivate: [
-      authGuard,
-      roleGuard
-    ],
-
-    data: {
-      roles: ['Administrador']
-    }
-
   },
 
   // ACCESO DENEGADO
@@ -86,28 +25,109 @@ export const routes: Routes = [
     component: AccesoDenegadoComponent
   },
 
-  // RUTA INICIAL
+  // SISTEMA PRINCIPAL
   {
     path: '',
-    redirectTo: 'login',
-    pathMatch: 'full'
+    component: Navbar,
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
+
+    children: [
+
+      // RUTA INICIAL
+      {
+        path: '',
+        redirectTo: 'mascotas',
+        pathMatch: 'full'
+      },
+
+      // INICIO
+      {
+        path: 'inicio',
+        loadComponent: () => import(
+          './core/pages/inicio/inicio'
+        ).then(m => m.Inicio),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
+      },
+
+      // MASCOTAS
+      {
+        path: 'mascotas',
+        loadComponent: () => import(
+          './feactures/mascotas/pages/mascotas-list/mascotas-list'
+        ).then(m => m.MascotasList),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador', 'Usuario'] }
+      },
+
+      // PROPIETARIOS
+      {
+        path: 'propietarios',
+        loadComponent: () => import(
+          './feactures/propietarios/pages/propietarios-list/propietarios-list'
+        ).then(m => m.PropietariosList),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador', 'Usuario'] }
+      },
+
+      // VETERINARIOS
+      {
+        path: 'veterinarios',
+        loadComponent: () => import(
+          './feactures/veterinarios/pages/veterianarios-list/veterianarios-list'
+        ).then(m => m.VeterinariosList),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
+      },
+
+      // CONSULTAS
+      {
+        path: 'consultas',
+        loadComponent: () => import(
+          './feactures/consultas/pages/consultas-list/consultas-list'
+        ).then(m => m.ConsultasList),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
+      },
+
+      // NUEVA CONSULTA
+      {
+        path: 'consultas/nueva',
+        loadComponent: () => import(
+          './feactures/consultas/pages/consulta-form/consulta-form'
+        ).then(m => m.ConsultaForm),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
+      },
+
+      // USUARIOS
+      {
+        path: 'usuarios',
+        loadComponent: () => import(
+          './feactures/usuarios/pages/usuarios-list/usuarios-list'
+        ).then(m => m.UsuariosList),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
+      },
+
+      // ADMINISTRACIÓN
+      {
+        path: 'administracion',
+        loadComponent: () => import(
+          './core/pages/administracion/administracion'
+        ).then(m => m.Administracion),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
+      }
+
+    ]
   },
 
   // RUTA NO ENCONTRADA
   {
     path: '**',
     redirectTo: 'login'
-  },
-
-  {
-    path: '',
-    redirectTo: 'mascotas',
-    pathMatch: 'full'
-  },
-
-  {
-    path: '**',
-    redirectTo: 'mascotas'
   }
 
 ];
