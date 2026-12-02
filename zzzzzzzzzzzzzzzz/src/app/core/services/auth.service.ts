@@ -155,10 +155,10 @@ obtenerRutaInicial(): string {
     return '/administracion';
   }
 
-  if (this.obtenerRol()?.toLowerCase() === 'usuario') {
+
+  if (this.tieneRol('Usuario')) {
     return '/mascotas';
   }
-
   return '/login';
 }
 
