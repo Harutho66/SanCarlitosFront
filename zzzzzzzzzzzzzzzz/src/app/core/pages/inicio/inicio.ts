@@ -16,7 +16,6 @@ interface DiaCalendario {
 @Component({
   selector: 'app-inicio',
   standalone: true,
-  imports: [DatePipe],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css'
 })

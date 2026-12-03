@@ -121,9 +121,20 @@ export const routes: Routes = [
         data: { roles: ['Administrador'] }
       },
 
+      // INGRESOS POR VETERINARIO
+{
+        path: 'reportes/ingresos-veterinarios',
+        loadComponent: () => import(
+          './feactures/reportes/pages/ingresos-veterinarios/ingresos-veterinarios'
+        ).then(m => m.ReporteIngresos),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
+      },
+
       // REPORTES
       {
         path: 'reportes',
+        pathMatch: 'full',
         loadComponent: () => import(
           './feactures/reportes/pages/reportes-list/reportes-list'
         ).then(m => m.ReportesList),

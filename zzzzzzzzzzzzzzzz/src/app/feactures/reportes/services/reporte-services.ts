@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environmen';
 
+import { ReporteIngresosModel } from '../models/reporte-ingresos.model';
 
 @Injectable({
   providedIn: 'root'
@@ -17,34 +18,14 @@ export class ReporteServices {
   obtenerIngresosVeterinarios(
     inicio: string,
     fin: string
-  ): Observable<any> {
+  ): Observable<ReporteIngresosModel> {
 
     const params = new HttpParams()
       .set('inicio', inicio)
       .set('fin', fin);
 
-    return this.http.get<any>(
+    return this.http.get<ReporteIngresosModel>(
       `${this.apiUrl}/ingresos-veterinarios`,
-      { params }
-    );
-  }
-
-  // REPORTE DE INGRESOS PAGINADO
-  obtenerIngresosVeterinariosPaginado(
-    inicio: string,
-    fin: string,
-    pageNumber: number,
-    pageSize: number
-  ): Observable<any> {
-
-    const params = new HttpParams()
-      .set('inicio', inicio)
-      .set('fin', fin)
-      .set('pageNumber', pageNumber)
-      .set('pageSize', pageSize);
-
-    return this.http.get<any>(
-      `${this.apiUrl}/ingresos-veterinarios/paginado`,
       { params }
     );
   }

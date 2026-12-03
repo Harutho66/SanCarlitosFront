@@ -1,1 +1,125 @@
-<p>ingresos-veterinarios works!</p>
+<div class="reporte-container">
+
+  <div class="encabezado">
+    <div>
+      <h2>Ingresos por veterinario</h2>
+      <p>Consulta los ingresos generados por cada veterinario.</p>
+    </div>
+  </div>
+
+  <div class="filtros">
+    <div class="campo">
+  <label for="inicio">Fecha inicial</label>
+  <input
+    type="date"
+    id="inicio"
+    [(ngModel)]="inicio"
+    (change)="generarReporte()">
+</div>
+
+<div class="campo">
+  <label for="fin">Fecha final</label>
+  <input
+    type="date"
+    id="fin"
+    [(ngModel)]="fin"
+    (change)="generarReporte()">
+</div>
+
+    <button
+      type="button"
+      (click)="generarReporte()"
+      [disabled]="cargando">
+      {{ cargando ? 'Generando...' : 'Generar reporte' }}
+    </button>
+  </div>
+
+  <div class="mensaje-error" *ngIf="mensajeError">
+    {{ mensajeError }}
+  </div>
+
+  <div class="cargando" *ngIf="cargando">
+    Generando reporte...
+  </div>
+
+  <div *ngIf="reporte && !cargando">
+
+    <div class="resumen">
+      <div class="tarjeta">
+        <h3>Período</h3>
+        <p>
+          {{ reporte.inicio | date:'dd/MM/yyyy' }}
+          -
+          {{ reporte.fin | date:'dd/MM/yyyy' }}
+        </p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Total de ingresos</h3>
+        <p>
+          Bs. {{ reporte.resumenGeneral.ingresoTotal | number:'1.2-2' }}
+        </p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Total de consultas</h3>
+        <p>
+          {{ reporte.resumenGeneral.cantidadConsultas }}
+        </p>
+      </div>
+    </div>
+
+    <div class="tabla-container">
+
+      <h3>Detalle de ingresos por veterinario</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Veterinario</th>
+            <th>Consultas</th>
+            <th>Ingresos consultas</th>
+            <th>Ingresos tratamientos</th>
+            <th>Total ingresos</th>
+            <th>Promedio por consulta</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let veterinario of reporte.veterinarios">
+
+            <td>{{ veterinario.veterinarioNombre }}</td>
+
+            <td>{{ veterinario.cantidadConsultas }}</td>
+
+            <td>
+              Bs. {{ veterinario.ingresosConsultas | number:'1.2-2' }}
+            </td>
+
+            <td>
+              Bs. {{ veterinario.ingresosTratamientos | number:'1.2-2' }}
+            </td>
+
+            <td>
+              Bs. {{ veterinario.ingresoTotal | number:'1.2-2' }}
+            </td>
+
+            <td>
+              Bs. {{ veterinario.promedioPorConsulta | number:'1.2-2' }}
+            </td>
+
+          </tr>
+
+          <tr *ngIf="reporte.veterinarios.length === 0">
+            <td colspan="6">
+              No existen ingresos para el período seleccionado.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
