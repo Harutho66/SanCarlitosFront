@@ -26,18 +26,50 @@ export class ReporteIngresos {
   cargando = false;
   mensajeError = '';
 
+    // VETERINARIO SELECCIONADO
+  veterinarioSeleccionado: any = null;
+
+  // FOTOS DE LOS VETERINARIOS
+  fotosVeterinarios: { [id: number]: string } = {};
+
+    // SELECCIONAR VETERINARIO
+  seleccionarVeterinario(veterinario: any): void {
+    this.veterinarioSeleccionado = veterinario;
+  }
+
+  // CAMBIAR FOTO DEL VETERINARIO
+  cambiarFoto(event: Event, veterinarioId: number): void {
+    const archivo = (event.target as HTMLInputElement).files?.[0];
+
+    if (!archivo) {
+      return;
+    }
+
+    if (!archivo.type.startsWith('image/')) {
+      this.mensajeError = 'Selecciona un archivo de imagen válido.';
+      return;
+    }
+
+    const lector = new FileReader();
+
+    lector.onload = () => {
+      this.fotosVeterinarios[veterinarioId] = lector.result as string;
+    };
+
+    lector.readAsDataURL(archivo);
+  }
+
   constructor(
     private reporteServices: ReporteServices
   ) {}
 
+  // GENERAR REPORTE
   generarReporte(): void {
 
-    // Esperar hasta que ambas fechas estén seleccionadas
     if (!this.inicio || !this.fin) {
       return;
     }
 
-    // Validar las fechas
     if (this.inicio > this.fin) {
       this.reporte = null;
       this.mensajeError =
@@ -45,7 +77,6 @@ export class ReporteIngresos {
       return;
     }
 
-    // Evitar solicitudes simultáneas
     if (this.cargando) {
       return;
     }
@@ -72,6 +103,95 @@ export class ReporteIngresos {
             error.error?.mensaje ||
             'No se pudo generar el reporte de ingresos.';
         }
+
       });
+  }
+
+  // OBTENER EL MAYOR INGRESO
+  get ingresoMaximo(): number {
+
+    if (!this.reporte?.veterinarios.length) {
+      return 0;
+    }
+
+    return Math.max(
+      ...this.reporte.veterinarios.map(v => v.ingresoTotal)
+    );
+  }
+
+  // CALCULAR ALTURA DE LAS BARRAS
+  alturaBarra(ingreso: number): number {
+
+    if (this.ingresoMaximo === 0) {
+      return 0;
+    }
+
+    return (ingreso / this.ingresoMaximo) * 100;
+  }
+
+  // CALCULAR PORCENTAJE DE CADA VETERINARIO
+  porcentajeVeterinario(ingreso: number): number {
+
+    const total = this.reporte?.resumenGeneral.ingresoTotal ?? 0;
+
+    if (total === 0) {
+      return 0;
+    }
+
+    return (ingreso / total) * 100;
+  }
+
+  // GENERAR DISTRIBUCIÓN PARA EL GRÁFICO CIRCULAR
+  get gradienteDistribucion(): string {
+
+    const veterinarios = this.reporte?.veterinarios ?? [];
+
+    const colores = [
+      '#1684ce',
+      '#36a875',
+      '#7658bd',
+      '#0ca3aa',
+      '#e6a23c',
+      '#e46c87'
+    ];
+
+    const total = veterinarios.reduce(
+      (suma, v) => suma + v.ingresoTotal,
+      0
+    );
+
+    if (total === 0) {
+      return 'conic-gradient(#e5e7eb 0% 100%)';
+    }
+
+    let acumulado = 0;
+
+    const segmentos = veterinarios.map((v, i) => {
+
+      const porcentaje = (v.ingresoTotal / total) * 100;
+
+      const inicio = acumulado;
+      acumulado += porcentaje;
+
+      return `${colores[i % colores.length]} ${inicio}% ${acumulado}%`;
+
+    });
+
+    return `conic-gradient(${segmentos.join(', ')})`;
+  }
+
+  // COLOR DE CADA VETERINARIO
+  colorVeterinario(indice: number): string {
+
+    const colores = [
+      '#1684ce',
+      '#36a875',
+      '#7658bd',
+      '#0ca3aa',
+      '#e6a23c',
+      '#e46c87'
+    ];
+
+    return colores[indice % colores.length];
   }
 }

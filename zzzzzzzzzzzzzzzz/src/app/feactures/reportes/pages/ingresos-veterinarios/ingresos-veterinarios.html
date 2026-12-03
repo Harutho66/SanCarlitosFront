@@ -1,125 +1,346 @@
 <div class="reporte-container">
 
-  <div class="encabezado">
-    <div>
-      <h2>Ingresos por veterinario</h2>
-      <p>Consulta los ingresos generados por cada veterinario.</p>
+  <!-- ENCABEZADO -->
+  <header class="reporte-header">
+    <div class="titulo">
+      <div class="icono-titulo">
+        <span class="material-icons">analytics</span>
+      </div>
+      <div>
+        <h1>Ingresos por veterinario</h1>
+        <p>Panel de análisis financiero de San Carlitos</p>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <div class="filtros">
+  <!-- FILTROS -->
+  <section class="filtros">
     <div class="campo">
-  <label for="inicio">Fecha inicial</label>
-  <input
-    type="date"
-    id="inicio"
-    [(ngModel)]="inicio"
-    (change)="generarReporte()">
-</div>
+      <label>Fecha inicial</label>
+      <input
+        type="date"
+        [(ngModel)]="inicio"
+        (ngModelChange)="generarReporte()">
+    </div>
 
-<div class="campo">
-  <label for="fin">Fecha final</label>
-  <input
-    type="date"
-    id="fin"
-    [(ngModel)]="fin"
-    (change)="generarReporte()">
-</div>
+    <div class="campo">
+      <label>Fecha final</label>
+      <input
+        type="date"
+        [(ngModel)]="fin"
+        (ngModelChange)="generarReporte()">
+    </div>
+  </section>
 
-    <button
-      type="button"
-      (click)="generarReporte()"
-      [disabled]="cargando">
-      {{ cargando ? 'Generando...' : 'Generar reporte' }}
-    </button>
-  </div>
-
+  <!-- ERROR -->
   <div class="mensaje-error" *ngIf="mensajeError">
     {{ mensajeError }}
   </div>
 
+  <!-- CARGANDO -->
   <div class="cargando" *ngIf="cargando">
-    Generando reporte...
+    Cargando información financiera...
   </div>
 
-  <div *ngIf="reporte && !cargando">
+  <!-- REPORTE -->
+  <ng-container *ngIf="reporte && !cargando">
 
-    <div class="resumen">
-      <div class="tarjeta">
-        <h3>Período</h3>
-        <p>
-          {{ reporte.inicio | date:'dd/MM/yyyy' }}
-          -
-          {{ reporte.fin | date:'dd/MM/yyyy' }}
-        </p>
+    <!-- TARJETAS DE RESUMEN -->
+    <section class="resumen-grid">
+
+      <!-- INGRESOS TOTALES -->
+      <article class="resumen-card azul">
+        <img src="/ingresos-totales.png" alt="Ingresos totales">
+
+        <div class="card-info">
+          <span>Ingresos totales</span>
+          <h2>
+            Bs. {{ reporte.resumenGeneral.ingresoTotal | number:'1.2-2' }}
+          </h2>
+          <small>Ingresos generados</small>
+        </div>
+      </article>
+
+      <!-- INGRESOS CONSULTAS -->
+      <article class="resumen-card verde">
+        <img src="/ingresos-consultas.png" alt="Ingresos por consultas">
+
+        <div class="card-info">
+          <span>Ingresos por consultas</span>
+          <h2>
+            Bs. {{ reporte.resumenGeneral.ingresosConsultas | number:'1.2-2' }}
+          </h2>
+          <small>Servicios de consulta</small>
+        </div>
+      </article>
+
+      <!-- INGRESOS TRATAMIENTOS -->
+      <article class="resumen-card morado">
+        <img src="/ingresos-tratamientos.png" alt="Ingresos por tratamientos">
+
+        <div class="card-info">
+          <span>Ingresos por tratamientos</span>
+          <h2>
+            Bs. {{ reporte.resumenGeneral.ingresosTratamientos | number:'1.2-2' }}
+          </h2>
+          <small>Tratamientos realizados</small>
+        </div>
+      </article>
+
+      <!-- CONSULTAS REALIZADAS -->
+      <article class="resumen-card turquesa">
+        <img src="/consultas-realizadas.png" alt="Consultas realizadas">
+
+        <div class="card-info">
+          <span>Consultas realizadas</span>
+          <h2>
+            {{ reporte.resumenGeneral.cantidadConsultas }}
+          </h2>
+          <small>Total de atenciones</small>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- GRÁFICOS FINANCIEROS -->
+    <section class="graficos-grid">
+
+      <!-- GRÁFICO DE BARRAS -->
+      <article class="grafico-card">
+
+        <div class="grafico-header">
+          <h2>
+            <span class="material-icons">bar_chart</span>
+            Ingresos por veterinario
+          </h2>
+          <p>Comparación de ingresos generados</p>
+        </div>
+
+        <div
+          class="grafico-barras"
+          *ngIf="reporte.veterinarios.length > 0">
+
+          <div
+            class="barra-item"
+            *ngFor="let veterinario of reporte.veterinarios; let i = index">
+
+            <span class="barra-valor">
+              Bs. {{ veterinario.ingresoTotal | number:'1.0-0' }}
+            </span>
+
+            <div class="barra-contenedor">
+              <div
+                class="barra"
+                [style.height.%]="alturaBarra(veterinario.ingresoTotal)"
+                [style.background]="colorVeterinario(i)">
+              </div>
+            </div>
+
+            <span class="barra-nombre">
+              {{ veterinario.veterinarioNombre }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div
+          class="grafico-vacio"
+          *ngIf="reporte.veterinarios.length === 0">
+          No hay ingresos para mostrar.
+        </div>
+
+      </article>
+
+      <!-- GRÁFICO CIRCULAR -->
+      <article class="grafico-card">
+
+        <div class="grafico-header">
+          <h2>
+            <span class="material-icons">pie_chart</span>
+            Distribución de ingresos
+          </h2>
+          <p>Participación por veterinario</p>
+        </div>
+
+        <div
+          class="grafico-circular-contenido"
+          *ngIf="reporte.veterinarios.length > 0">
+
+          <!-- CÍRCULO -->
+          <div
+            class="grafico-circular"
+            [style.background]="gradienteDistribucion">
+
+            <div class="grafico-centro">
+              <strong>100%</strong>
+              <span>
+                Bs. {{ reporte.resumenGeneral.ingresoTotal | number:'1.2-2' }}
+              </span>
+            </div>
+
+          </div>
+
+          <!-- LEYENDA -->
+          <div class="grafico-leyenda">
+
+            <div
+              class="leyenda-item"
+              *ngFor="let veterinario of reporte.veterinarios; let i = index">
+
+              <span
+                class="leyenda-color"
+                [style.background]="colorVeterinario(i)">
+              </span>
+
+              <span class="leyenda-nombre">
+                {{ veterinario.veterinarioNombre }}
+              </span>
+
+              <strong>
+                {{ porcentajeVeterinario(veterinario.ingresoTotal) | number:'1.1-1' }}%
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div
+          class="grafico-vacio"
+          *ngIf="reporte.veterinarios.length === 0">
+          No hay ingresos para distribuir.
+        </div>
+
+      </article>
+
+    </section>
+
+
+<!-- DETALLE POR VETERINARIO -->
+<section class="detalle-veterinarios">
+
+  <div class="detalle-header">
+    <h2>
+      <span class="material-icons">star</span>
+      Detalle por veterinario
+    </h2>
+    <p>Ingresos generados individualmente por cada veterinario</p>
+  </div>
+
+  <div class="veterinarios-grid">
+
+    <article class="veterinario-card"
+             *ngFor="let veterinario of reporte.veterinarios; let i = index">
+
+      <div class="veterinario-info">
+
+        <div class="veterinario-avatar"
+             [style.background]="colorVeterinario(i)">
+          <span class="material-icons">person</span>
+        </div>
+
+        <div class="veterinario-datos">
+          <h3>{{ veterinario.veterinarioNombre }}</h3>
+          <span>Veterinario</span>
+          <strong>
+            Bs. {{ veterinario.ingresoTotal | number:'1.2-2' }}
+          </strong>
+        </div>
+
       </div>
 
-      <div class="tarjeta">
-        <h3>Total de ingresos</h3>
-        <p>
-          Bs. {{ reporte.resumenGeneral.ingresoTotal | number:'1.2-2' }}
-        </p>
+      <div class="veterinario-progreso">
+
+        <div class="progreso-fondo">
+          <div class="progreso-valor"
+               [style.width.%]="porcentajeVeterinario(veterinario.ingresoTotal)"
+               [style.background]="colorVeterinario(i)">
+          </div>
+        </div>
+
+        <strong>
+          {{ porcentajeVeterinario(veterinario.ingresoTotal) | number:'1.1-1' }}%
+        </strong>
+
       </div>
 
-      <div class="tarjeta">
-        <h3>Total de consultas</h3>
-        <p>
-          {{ reporte.resumenGeneral.cantidadConsultas }}
-        </p>
-      </div>
-    </div>
-
-    <div class="tabla-container">
-
-      <h3>Detalle de ingresos por veterinario</h3>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Veterinario</th>
-            <th>Consultas</th>
-            <th>Ingresos consultas</th>
-            <th>Ingresos tratamientos</th>
-            <th>Total ingresos</th>
-            <th>Promedio por consulta</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr *ngFor="let veterinario of reporte.veterinarios">
-
-            <td>{{ veterinario.veterinarioNombre }}</td>
-
-            <td>{{ veterinario.cantidadConsultas }}</td>
-
-            <td>
-              Bs. {{ veterinario.ingresosConsultas | number:'1.2-2' }}
-            </td>
-
-            <td>
-              Bs. {{ veterinario.ingresosTratamientos | number:'1.2-2' }}
-            </td>
-
-            <td>
-              Bs. {{ veterinario.ingresoTotal | number:'1.2-2' }}
-            </td>
-
-            <td>
-              Bs. {{ veterinario.promedioPorConsulta | number:'1.2-2' }}
-            </td>
-
-          </tr>
-
-          <tr *ngIf="reporte.veterinarios.length === 0">
-            <td colspan="6">
-              No existen ingresos para el período seleccionado.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-    </div>
+    </article>
 
   </div>
+
+</section>
+
+    <!-- TABLA DE INGRESOS -->
+    <section class="tabla-container">
+
+      <div class="tabla-header">
+        <div>
+          <h2>Detalle de ingresos</h2>
+          <p>Resumen financiero agrupado por veterinario</p>
+        </div>
+
+        <span class="material-icons">table_chart</span>
+      </div>
+
+      <div class="tabla-scroll">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Veterinario</th>
+              <th>Consultas</th>
+              <th>Ingresos consultas</th>
+              <th>Ingresos tratamientos</th>
+              <th>Total generado</th>
+              <th>Promedio</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let veterinario of reporte.veterinarios">
+
+              <td class="nombre-veterinario">
+                {{ veterinario.veterinarioNombre }}
+              </td>
+
+              <td>
+                {{ veterinario.cantidadConsultas }}
+              </td>
+
+              <td>
+                Bs. {{ veterinario.ingresosConsultas | number:'1.2-2' }}
+              </td>
+
+              <td>
+                Bs. {{ veterinario.ingresosTratamientos | number:'1.2-2' }}
+              </td>
+
+              <td class="total">
+                Bs. {{ veterinario.ingresoTotal | number:'1.2-2' }}
+              </td>
+
+              <td>
+                Bs. {{ veterinario.promedioPorConsulta | number:'1.2-2' }}
+              </td>
+
+            </tr>
+
+            <tr *ngIf="reporte.veterinarios.length === 0">
+              <td colspan="6" class="sin-datos">
+                No existen ingresos para el período seleccionado.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+  </ng-container>
 
 </div>
