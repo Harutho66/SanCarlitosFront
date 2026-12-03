@@ -119,6 +119,16 @@ export const routes: Routes = [
         ).then(m => m.Administracion),
         canActivate: [roleGuard],
         data: { roles: ['Administrador'] }
+      },
+
+      // REPORTES
+      {
+        path: 'reportes',
+        loadComponent: () => import(
+          './feactures/reportes/pages/reportes-list/reportes-list'
+        ).then(m => m.ReportesList),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
       }
 
     ]
