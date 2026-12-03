@@ -131,6 +131,16 @@ export const routes: Routes = [
         data: { roles: ['Administrador'] }
       },
 
+      // AGENDA DIARIA
+      {
+        path: 'reportes/agenda',
+        loadComponent: () => import(
+          './feactures/reportes/pages/agenda-diaria/agenda-diaria'
+        ).then(m => m.AgendaDiaria),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
+      },
+
       // REPORTES
       {
         path: 'reportes',

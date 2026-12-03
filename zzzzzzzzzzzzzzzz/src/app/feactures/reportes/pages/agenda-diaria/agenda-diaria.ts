@@ -1,9 +1,79 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { finalize } from 'rxjs';
+
+import { ReporteServices } from '../../services/reporte-services';
 
 @Component({
-  imports: [],
   selector: 'app-agenda-diaria',
-  styleUrl: './agenda-diaria.css',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule
+  ],
   templateUrl: './agenda-diaria.html',
+  styleUrl: './agenda-diaria.css'
 })
-export class AgendaDiaria {}
+export class AgendaDiaria implements OnInit {
+
+  agenda: any = null;
+
+  fecha = '';
+
+  cargando = false;
+  mensajeError = '';
+
+  constructor(
+    private reporteServices: ReporteServices
+  ) {}
+
+  ngOnInit(): void {
+    this.fecha = this.formatearFecha(new Date());
+    this.obtenerAgenda();
+  }
+
+  obtenerAgenda(): void {
+
+    if (this.cargando) {
+      return;
+    }
+
+    if (!this.fecha) {
+      this.mensajeError = 'Debe seleccionar una fecha.';
+      return;
+    }
+
+    this.cargando = true;
+    this.mensajeError = '';
+    this.agenda = null;
+
+    this.reporteServices
+      .obtenerAgendaDiaria(this.fecha)
+      .pipe(
+        finalize(() => {
+          this.cargando = false;
+        })
+      )
+      .subscribe({
+        next: respuesta => {
+          this.agenda = respuesta;
+        },
+        error: error => {
+          console.error('Error al obtener agenda:', error);
+
+          this.mensajeError =
+            error.error?.mensaje ||
+            'No se pudo obtener la agenda diaria.';
+        }
+      });
+  }
+
+  private formatearFecha(fecha: Date): string {
+    const anio = fecha.getFullYear();
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+    const dia = String(fecha.getDate()).padStart(2, '0');
+
+    return `${anio}-${mes}-${dia}`;
+  }
+}

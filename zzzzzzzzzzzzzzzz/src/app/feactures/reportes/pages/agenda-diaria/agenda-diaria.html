@@ -1,1 +1,137 @@
-<p>agenda-diaria works!</p>
+<div class="agenda-container">
+
+  <!-- ENCABEZADO -->
+  <section class="encabezado">
+    <div>
+      <span class="etiqueta">SISTEMA VETERINARIO</span>
+      <h1>Agenda diaria</h1>
+      <p>Consulta las atenciones programadas por veterinario.</p>
+    </div>
+  </section>
+
+  <!-- FILTRO DE FECHA -->
+  <section class="filtros">
+
+    <div class="campo">
+      <label for="fecha">Seleccionar fecha</label>
+      <input
+        type="date"
+        id="fecha"
+        [(ngModel)]="fecha"
+        (change)="obtenerAgenda()">
+    </div>
+
+  </section>
+
+  <!-- ERROR -->
+  <div class="mensaje-error" *ngIf="mensajeError">
+    {{ mensajeError }}
+  </div>
+
+  <!-- CARGANDO -->
+  <div class="cargando" *ngIf="cargando">
+    Consultando agenda...
+  </div>
+
+  <!-- RESULTADOS -->
+  <div *ngIf="agenda && !cargando">
+
+    <!-- RESUMEN -->
+    <section class="resumen">
+
+      <div class="tarjeta">
+        <span>Veterinarios</span>
+        <h2>{{ agenda.cantidadVeterinarios }}</h2>
+      </div>
+
+      <div class="tarjeta">
+        <span>Total de consultas</span>
+        <h2>{{ agenda.totalConsultas }}</h2>
+      </div>
+
+      <div class="tarjeta">
+        <span>Importe total</span>
+        <h2>
+          Bs. {{ agenda.importeTotalConsultas | number:'1.2-2' }}
+        </h2>
+      </div>
+
+    </section>
+
+    <!-- AGENDA POR VETERINARIO -->
+    <section class="veterinario-card"
+      *ngFor="let veterinario of agenda.veterinarios">
+
+      <div class="veterinario-header">
+
+        <div>
+          <h2>{{ veterinario.veterinario }}</h2>
+          <p>{{ veterinario.especialidad }}</p>
+        </div>
+
+        <div class="estadisticas">
+          <span>
+            {{ veterinario.cantidadConsultas }} consultas
+          </span>
+
+          <strong>
+            Bs. {{ veterinario.importeTotal | number:'1.2-2' }}
+          </strong>
+        </div>
+
+      </div>
+
+      <!-- ATENCIONES -->
+      <div class="atenciones">
+
+        <div class="atencion"
+          *ngFor="let atencion of veterinario.atenciones">
+
+          <div class="hora">
+            {{ atencion.hora }}
+          </div>
+
+          <div class="detalle">
+
+            <h3>{{ atencion.mascota }}</h3>
+
+            <p>
+              {{ atencion.especie }} |
+              {{ atencion.propietario }}
+            </p>
+
+            <p>
+              <strong>Motivo:</strong>
+              {{ atencion.motivo }}
+            </p>
+
+            <p>
+              <strong>Diagnóstico:</strong>
+              {{ atencion.diagnostico || 'Pendiente' }}
+            </p>
+
+            <p>
+              <strong>Celular:</strong>
+              {{ atencion.celularPropietario }}
+            </p>
+
+          </div>
+
+          <div class="costo">
+            Bs. {{ atencion.costo | number:'1.2-2' }}
+          </div>
+
+        </div>
+
+        <div class="sin-atenciones"
+          *ngIf="veterinario.atenciones.length === 0">
+          No hay consultas programadas para este veterinario.
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</div>
