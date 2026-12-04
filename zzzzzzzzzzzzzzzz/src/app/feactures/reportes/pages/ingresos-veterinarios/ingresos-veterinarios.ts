@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 
 import { ReporteServices } from '../../services/reporte-services';
 import { ReporteIngresosModel } from '../../models/reporte-ingresos.model';
@@ -16,7 +16,7 @@ import { ReporteIngresosModel } from '../../models/reporte-ingresos.model';
   templateUrl: './ingresos-veterinarios.html',
   styleUrl: './ingresos-veterinarios.css'
 })
-export class ReporteIngresos {
+export class ReporteIngresos implements OnDestroy {
 
   reporte: ReporteIngresosModel | null = null;
 
@@ -26,44 +26,18 @@ export class ReporteIngresos {
   cargando = false;
   mensajeError = '';
 
-    // VETERINARIO SELECCIONADO
   veterinarioSeleccionado: any = null;
+  veterinarioSeleccionadoIndex = -1;
 
-  // FOTOS DE LOS VETERINARIOS
-  fotosVeterinarios: { [id: number]: string } = {};
+  fotosVeterinarios: { [indice: number]: string } = {};
 
-    // SELECCIONAR VETERINARIO
-  seleccionarVeterinario(veterinario: any): void {
-    this.veterinarioSeleccionado = veterinario;
-  }
-
-  // CAMBIAR FOTO DEL VETERINARIO
-  cambiarFoto(event: Event, veterinarioId: number): void {
-    const archivo = (event.target as HTMLInputElement).files?.[0];
-
-    if (!archivo) {
-      return;
-    }
-
-    if (!archivo.type.startsWith('image/')) {
-      this.mensajeError = 'Selecciona un archivo de imagen válido.';
-      return;
-    }
-
-    const lector = new FileReader();
-
-    lector.onload = () => {
-      this.fotosVeterinarios[veterinarioId] = lector.result as string;
-    };
-
-    lector.readAsDataURL(archivo);
-  }
+  private solicitudReporte?: Subscription;
 
   constructor(
     private reporteServices: ReporteServices
   ) {}
 
-  // GENERAR REPORTE
+  // GENERAR REPORTE AUTOMÁTICAMENTE
   generarReporte(): void {
 
     if (!this.inicio || !this.fin) {
@@ -71,21 +45,32 @@ export class ReporteIngresos {
     }
 
     if (this.inicio > this.fin) {
+
+      this.solicitudReporte?.unsubscribe();
+
       this.reporte = null;
+      this.veterinarioSeleccionado = null;
+      this.veterinarioSeleccionadoIndex = -1;
+
+      this.cargando = false;
+
       this.mensajeError =
         'La fecha inicial no puede ser mayor que la final.';
+
       return;
     }
 
-    if (this.cargando) {
-      return;
-    }
+    // CANCELAR SOLICITUD ANTERIOR
+    this.solicitudReporte?.unsubscribe();
 
     this.cargando = true;
     this.mensajeError = '';
     this.reporte = null;
 
-    this.reporteServices
+    this.veterinarioSeleccionado = null;
+    this.veterinarioSeleccionadoIndex = -1;
+
+    this.solicitudReporte = this.reporteServices
       .obtenerIngresosVeterinarios(this.inicio, this.fin)
       .pipe(
         finalize(() => {
@@ -93,18 +78,79 @@ export class ReporteIngresos {
         })
       )
       .subscribe({
+
         next: (respuesta) => {
+
           this.reporte = respuesta;
+
+          // SELECCIONAR PRIMER VETERINARIO
+          if (respuesta.veterinarios.length > 0) {
+            this.seleccionarVeterinario(0);
+          } else {
+            this.veterinarioSeleccionado = null;
+            this.veterinarioSeleccionadoIndex = -1;
+          }
+
         },
+
         error: (error) => {
-          console.error('Error al obtener reporte:', error);
+
+          console.error(
+            'Error al obtener reporte:',
+            error
+          );
 
           this.mensajeError =
             error.error?.mensaje ||
             'No se pudo generar el reporte de ingresos.';
+
         }
 
       });
+  }
+
+  // CANCELAR SUSCRIPCIÓN AL SALIR
+  ngOnDestroy(): void {
+    this.solicitudReporte?.unsubscribe();
+  }
+
+  // SELECCIONAR VETERINARIO
+  seleccionarVeterinario(indice: number): void {
+
+    this.veterinarioSeleccionadoIndex = indice;
+
+    this.veterinarioSeleccionado =
+      this.reporte?.veterinarios[indice] ?? null;
+  }
+
+  // CAMBIAR FOTO DEL VETERINARIO
+  cambiarFoto(event: Event, indice: number): void {
+
+    const archivo =
+      (event.target as HTMLInputElement).files?.[0];
+
+    if (!archivo) {
+      return;
+    }
+
+    if (!archivo.type.startsWith('image/')) {
+
+      this.mensajeError =
+        'Selecciona un archivo de imagen válido.';
+
+      return;
+    }
+
+    this.mensajeError = '';
+
+    const lector = new FileReader();
+
+    lector.onload = () => {
+      this.fotosVeterinarios[indice] =
+        lector.result as string;
+    };
+
+    lector.readAsDataURL(archivo);
   }
 
   // OBTENER EL MAYOR INGRESO
@@ -115,7 +161,9 @@ export class ReporteIngresos {
     }
 
     return Math.max(
-      ...this.reporte.veterinarios.map(v => v.ingresoTotal)
+      ...this.reporte.veterinarios.map(
+        v => v.ingresoTotal
+      )
     );
   }
 
@@ -129,10 +177,11 @@ export class ReporteIngresos {
     return (ingreso / this.ingresoMaximo) * 100;
   }
 
-  // CALCULAR PORCENTAJE DE CADA VETERINARIO
+  // CALCULAR PORCENTAJE
   porcentajeVeterinario(ingreso: number): number {
 
-    const total = this.reporte?.resumenGeneral.ingresoTotal ?? 0;
+    const total =
+      this.reporte?.resumenGeneral.ingresoTotal ?? 0;
 
     if (total === 0) {
       return 0;
@@ -141,10 +190,11 @@ export class ReporteIngresos {
     return (ingreso / total) * 100;
   }
 
-  // GENERAR DISTRIBUCIÓN PARA EL GRÁFICO CIRCULAR
+  // DISTRIBUCIÓN DEL GRÁFICO CIRCULAR
   get gradienteDistribucion(): string {
 
-    const veterinarios = this.reporte?.veterinarios ?? [];
+    const veterinarios =
+      this.reporte?.veterinarios ?? [];
 
     const colores = [
       '#1684ce',
@@ -168,13 +218,14 @@ export class ReporteIngresos {
 
     const segmentos = veterinarios.map((v, i) => {
 
-      const porcentaje = (v.ingresoTotal / total) * 100;
+      const porcentaje =
+        (v.ingresoTotal / total) * 100;
 
       const inicio = acumulado;
+
       acumulado += porcentaje;
 
       return `${colores[i % colores.length]} ${inicio}% ${acumulado}%`;
-
     });
 
     return `conic-gradient(${segmentos.join(', ')})`;

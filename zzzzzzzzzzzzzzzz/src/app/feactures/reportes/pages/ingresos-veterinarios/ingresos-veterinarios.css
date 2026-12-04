@@ -10,7 +10,7 @@
 }
 
 /* ========================================
-   ENCABEZADO
+   ENCABEZADO PRINCIPAL
 ======================================== */
 
 .reporte-header {
@@ -18,7 +18,13 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+  padding: 18px 24px;
   margin-bottom: 28px;
+
+  background: linear-gradient(110deg, #123e70, #07549a);
+  border: 1px solid #164e83;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(18, 62, 112, 0.16);
 }
 
 .titulo {
@@ -33,10 +39,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e8efff;
-  color: #3764c8;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 16px;
-  flex-shrink: 0;
 }
 
 .icono-titulo .material-icons {
@@ -45,13 +51,14 @@
 
 .titulo h1 {
   margin: 0;
+  color: #ffffff;
   font-size: 27px;
   font-weight: 750;
 }
 
 .titulo p {
   margin: 6px 0 0;
-  color: #8490a3;
+  color: #d5e5f8;
   font-size: 14px;
 }
 
@@ -112,7 +119,6 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-width: 0;
   min-height: 145px;
   overflow: hidden;
   border-radius: 17px;
@@ -148,13 +154,13 @@
 
 .card-info span {
   display: block;
-  color: #778397;
+  color: #526176;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .card-info h2 {
-  margin: 9px 0 5px;
+  margin: 8px 0;
   color: #263449;
   font-size: 21px;
   font-weight: 750;
@@ -162,33 +168,50 @@
 }
 
 .card-info small {
-  color: #8793a5;
+  display: block;
+  color: #8490a3;
   font-size: 12px;
 }
 
 /* ========================================
-   GRAFICOS - DISTRIBUCION
+   DISTRIBUCIÓN DE GRÁFICOS
 ======================================== */
 
 .graficos-grid {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
   margin-bottom: 28px;
-  align-items: stretch;
 }
+
+/* ========================================
+   TARJETAS DE GRÁFICOS
+======================================== */
 
 .grafico-card {
   min-width: 0;
-  padding: 22px;
-  background: #fff;
-  border: 1px solid #edf0f5;
-  border-radius: 16px;
-  box-shadow: 0 5px 18px rgba(30, 50, 80, 0.05);
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #eaf2fc, #f3f7ff);
+  border: 1px solid #cfdef1;
+  border-radius: 17px;
+  box-shadow: 0 6px 20px rgba(25, 65, 115, 0.10);
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 
+.grafico-card:hover {
+  box-shadow: 0 10px 25px rgba(25, 65, 115, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   ENCABEZADOS DE GRÁFICOS
+======================================== */
+
 .grafico-header {
-  margin-bottom: 25px;
+  padding: 19px 24px;
+  margin: 0;
+  background: linear-gradient(110deg, #123e70, #07549a);
 }
 
 .grafico-header h2 {
@@ -196,41 +219,48 @@
   align-items: center;
   gap: 10px;
   margin: 0;
-  color: #263449;
+  color: #fff;
   font-size: 18px;
   font-weight: 750;
 }
 
 .grafico-header h2 .material-icons {
-  color: #3764c8;
+  color: #fff;
   font-size: 23px;
 }
 
 .grafico-header p {
   margin: 7px 0 0;
-  color: #8a96a8;
+  color: #d5e5f8;
   font-size: 13px;
 }
 
 /* ========================================
-   GRAFICO DE BARRAS
+   GRÁFICO DE BARRAS
 ======================================== */
 
 .grafico-barras {
   display: flex;
-  justify-content: space-around;
   align-items: flex-end;
-  gap: 20px;
+  justify-content: space-around;
+  gap: 15px;
+  min-height: 245px;
   height: 265px;
-  padding: 15px 10px 0;
-  border-bottom: 2px solid #dce3ed;
-  background: repeating-linear-gradient(
+  margin: 18px;
+  padding: 20px 12px 12px;
+  overflow-x: auto;
+  border-radius: 12px;
+
+  background-color: #f8fbff;
+  background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
-    transparent 63px,
-    #edf1f6 64px,
-    transparent 65px
+    transparent 48px,
+    #dce7f5 49px,
+    transparent 50px
   );
+
+  border: 1px solid #dce7f5;
 }
 
 .barra-item {
@@ -238,16 +268,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
+  min-width: 65px;
+  height: 225px;
   flex: 1;
-  height: 100%;
-  min-width: 0;
-  gap: 8px;
 }
 
 .barra-valor {
-  color: #263449;
-  font-size: 13px;
-  font-weight: 750;
+  margin-bottom: 9px;
+  color: #24466f;
+  font-size: 12px;
+  font-weight: 800;
   white-space: nowrap;
 }
 
@@ -255,38 +285,47 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: 100%;
-  height: 190px;
+  width: 45px;
+  height: 155px;
+  overflow: hidden;
+  background: #dce8f7;
+  border: 1px solid #d1e0f2;
+  border-radius: 8px 8px 0 0;
 }
 
 .barra {
-  width: 65%;
-  min-height: 4px;
-  max-width: 100px;
-  border-radius: 6px 6px 0 0;
-  transition: height 0.5s ease;
-  box-shadow: 0 3px 8px rgba(30, 50, 80, 0.12);
+  width: 100%;
+  min-height: 3px;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 0 -2px 8px rgba(30, 70, 120, 0.12);
+  transition: height 0.4s ease;
 }
 
 .barra-nombre {
-  color: #526176;
-  font-size: 12px;
-  font-weight: 600;
+  width: 100%;
+  margin-top: 10px;
+  color: #36516f;
+  font-size: 11px;
+  font-weight: 700;
   text-align: center;
-  max-width: 100%;
   overflow-wrap: anywhere;
 }
 
 /* ========================================
-   GRAFICO CIRCULAR
+   GRÁFICO CIRCULAR
 ======================================== */
 
 .grafico-circular-contenido {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 28px;
-  min-height: 265px;
+  justify-content: center;
+  gap: 30px;
+  min-height: 245px;
+  margin: 18px;
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8fbff, #e9f2fc);
+  border: 1px solid #dce7f5;
 }
 
 .grafico-circular {
@@ -294,47 +333,59 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 195px;
-  height: 195px;
-  min-width: 195px;
+  width: 190px;
+  height: 190px;
+  flex-shrink: 0;
   border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(30, 50, 80, 0.08);
+  box-shadow: 0 5px 18px rgba(25, 65, 115, 0.15);
+}
+
+.grafico-circular::before {
+  content: '';
+  position: absolute;
+  inset: 27px;
+  background: #f7faff;
+  border: 3px solid #e2ebf7;
+  border-radius: 50%;
 }
 
 .grafico-centro {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  width: 105px;
-  height: 105px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(30, 50, 80, 0.08);
+  gap: 5px;
 }
 
 .grafico-centro strong {
-  color: #263449;
-  font-size: 24px;
+  color: #123e70;
+  font-size: 25px;
   font-weight: 800;
 }
 
 .grafico-centro span {
-  margin-top: 5px;
-  color: #526176;
-  font-size: 12px;
-  font-weight: 650;
-  text-align: center;
+  color: #58708e;
+  font-size: 11px;
+  font-weight: 600;
 }
 
-/* LEYENDA */
+/* ========================================
+   LEYENDA DEL GRÁFICO CIRCULAR
+======================================== */
 
 .grafico-leyenda {
   display: flex;
   flex-direction: column;
-  gap: 17px;
+  gap: 10px;
   flex: 1;
   min-width: 0;
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 10px;
+  padding-right: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
 }
 
 .leyenda-item {
@@ -342,134 +393,405 @@
   align-items: center;
   gap: 9px;
   min-width: 0;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: #edf4fc;
+  border: 1px solid #e0eaf6;
+  transition: background 0.2s;
+}
+
+.leyenda-item:hover {
+  background: #dceafd;
 }
 
 .leyenda-color {
-  width: 13px;
-  height: 13px;
-  min-width: 13px;
-  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
 .leyenda-nombre {
   flex: 1;
-  color: #526176;
+  min-width: 0;
+  color: #36516f;
   font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.leyenda-item strong {
-  color: #263449;
-  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.leyenda-item strong {
+  color: #123e70;
+  font-size: 12px;
+  font-weight: 800;
+}
+
 /* ========================================
-   GRAFICOS VACIOS
+   MENSAJES SIN DATOS
 ======================================== */
 
 .grafico-vacio {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 220px;
-  color: #94a3b8;
-  font-size: 14px;
+  padding: 55px 15px;
+  margin: 18px;
+  color: #55708f;
+  background: #edf4fc;
+  border-radius: 12px;
   text-align: center;
+  font-size: 14px;
 }
 
 /* ========================================
-   TABLA
+   DETALLE POR VETERINARIO
 ======================================== */
 
-.tabla-container {
+.detalle-veterinarios {
+  padding: 25px;
+  margin-bottom: 28px;
   background: #fff;
   border: 1px solid #edf0f5;
-  border-radius: 16px;
-  overflow: hidden;
+  border-radius: 17px;
   box-shadow: 0 5px 18px rgba(30, 50, 80, 0.05);
 }
 
-.tabla-header {
+/* ========================================
+   ENCABEZADO AZUL DEL DETALLE
+======================================== */
+
+.detalle-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 24px;
-  border-bottom: 1px solid #edf0f5;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  padding: 16px 20px;
+  margin: -25px -25px 0;
+
+  background: linear-gradient(110deg, #123e70, #07549a);
+  border: none;
+  border-radius: 16px 16px 0 0;
 }
 
-.tabla-header h2 {
+.detalle-titulo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.detalle-titulo > .material-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 13px;
+  font-size: 25px;
+}
+
+.detalle-titulo h2 {
   margin: 0;
-  color: #263449;
+  color: #ffffff;
   font-size: 19px;
   font-weight: 750;
 }
 
-.tabla-header p {
+.detalle-titulo p {
   margin: 6px 0 0;
-  color: #8a96a8;
-  font-size: 13px;
-}
-
-.tabla-header .material-icons {
-  color: #6483c9;
-  font-size: 27px;
-}
-
-.tabla-scroll {
-  width: 100%;
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 850px;
-}
-
-thead {
-  background: #f2f6fc;
-}
-
-th {
-  padding: 15px 17px;
-  color: #526176;
+  color: #d5e5f8;
   font-size: 12px;
-  font-weight: 700;
-  text-align: left;
-  white-space: nowrap;
 }
 
-td {
-  padding: 16px 17px;
-  color: #526176;
-  font-size: 13px;
-  border-top: 1px solid #f0f2f6;
-  white-space: nowrap;
+/* ========================================
+   SELECTOR DE VETERINARIO
+   CONSERVA SU FONDO BLANCO
+======================================== */
+
+.selector-veterinario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 290px;
+  max-width: 100%;
+  padding: 0 13px;
+
+  background: #ffffff;
+  border: 1px solid #dce5f1;
+  border-radius: 10px;
+  transition: 0.2s;
 }
 
-tbody tr {
-  transition: background 0.2s;
+.selector-veterinario:focus-within {
+  border-color: #5280e5;
+  box-shadow: 0 0 0 3px rgba(82, 128, 229, 0.10);
 }
 
-tbody tr:hover {
-  background: #f5f8fd;
+.selector-veterinario > .material-icons {
+  color: #4775d1;
+  font-size: 21px;
 }
 
-.nombre-veterinario {
+.selector-veterinario select {
+  width: 100%;
+  padding: 13px 0;
   color: #334155;
-  font-weight: 700;
+  background: #ffffff;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.total {
-  color: #287b58;
-  font-weight: 750;
+/* ========================================
+   CONTENIDO DEL PERFIL
+======================================== */
+
+.detalle-contenido {
+  padding-top: 25px;
 }
 
-.sin-datos {
-  padding: 30px;
-  color: #94a3b8;
+/* ========================================
+   PERFIL DEL VETERINARIO
+======================================== */
+
+.perfil-veterinario {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  padding: 20px;
+  margin-bottom: 25px;
+  background: linear-gradient(110deg, #f2f6ff, #f8faff);
+  border: 1px solid #e8eef9;
+  border-radius: 15px;
+}
+
+/* FOTOGRAFÍA */
+
+.perfil-foto {
+  position: relative;
+  width: 115px;
+  height: 115px;
+  flex-shrink: 0;
+}
+
+.perfil-foto > img,
+.foto-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgba(30, 50, 80, 0.12);
+}
+
+.foto-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6483c9;
+  background: #e3ebff;
+}
+
+.foto-placeholder .material-icons {
+  font-size: 55px;
+}
+
+/* BOTÓN EDITAR FOTO */
+
+.btn-editar-foto {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  background: #2678d5;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-editar-foto:hover {
+  background: #155bb0;
+  transform: scale(1.08);
+}
+
+.btn-editar-foto .material-icons {
+  font-size: 17px;
+}
+
+.btn-editar-foto input {
+  display: none;
+}
+
+/* DATOS DEL PERFIL */
+
+.perfil-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.perfil-datos h2 {
+  margin: 0;
+  color: #263449;
+  font-size: 23px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.perfil-rol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #718096;
+  font-size: 13px;
+}
+
+.perfil-rol .material-icons {
+  color: #4782d5;
+  font-size: 17px;
+}
+
+.perfil-total {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.perfil-total strong {
+  color: #23805a;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.perfil-total span {
+  color: #8490a3;
+  font-size: 12px;
+}
+
+/* ========================================
+   ESTADÍSTICAS DEL VETERINARIO
+======================================== */
+
+.estadisticas-veterinario {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.estadistica-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 100px;
+  padding: 17px;
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+  transition: 0.2s;
+}
+
+.estadistica-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(30, 50, 80, 0.07);
+}
+
+.estadistica-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.estadistica-icono .material-icons {
+  font-size: 23px;
+}
+
+/* COLORES DE ICONOS */
+
+.estadistica-icono.azul {
+  color: #3674ce;
+  background: #eaf1ff;
+}
+
+.estadistica-icono.morado {
+  color: #8055c6;
+  background: #f1eaff;
+}
+
+.estadistica-icono.verde {
+  color: #23966b;
+  background: #e5f7ef;
+}
+
+.estadistica-icono.naranja {
+  color: #d58b2d;
+  background: #fff3df;
+}
+
+.estadistica-card > div:last-child {
+  min-width: 0;
+}
+
+.estadistica-card span:not(.material-icons) {
+  display: block;
+  color: #8490a3;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.estadistica-card h3 {
+  margin: 7px 0 0;
+  color: #263449;
+  font-size: 17px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   SIN VETERINARIOS
+======================================== */
+
+.detalle-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 15px;
   text-align: center;
+}
+
+.detalle-vacio > .material-icons {
+  color: #a7b7d2;
+  font-size: 55px;
+}
+
+.detalle-vacio h3 {
+  margin: 13px 0 5px;
+  color: #334155;
+  font-size: 17px;
+}
+
+.detalle-vacio p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
 }
 
 /* ========================================
@@ -494,14 +816,26 @@ tbody tr:hover {
 }
 
 /* ========================================
-   RESPONSIVE
+   RESPONSIVE - TABLETS
 ======================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
 
   .resumen-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .estadisticas-veterinario {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* ========================================
+   RESPONSIVE - PANTALLAS MEDIANAS
+======================================== */
+
+@media (max-width: 900px) {
 
   .graficos-grid {
     grid-template-columns: 1fr;
@@ -509,7 +843,11 @@ tbody tr:hover {
 
 }
 
-@media (max-width: 700px) {
+/* ========================================
+   RESPONSIVE - CELULARES
+======================================== */
+
+@media (max-width: 650px) {
 
   .reporte-container {
     padding: 16px;
@@ -518,6 +856,7 @@ tbody tr:hover {
   .reporte-header {
     align-items: flex-start;
     flex-direction: column;
+    padding: 16px;
   }
 
   .titulo h1 {
@@ -537,205 +876,64 @@ tbody tr:hover {
   }
 
   .resumen-card {
-    min-height: 130px;
+    min-height: 135px;
+  }
+
+  .graficos-grid {
+    gap: 16px;
+  }
+
+  .grafico-header {
+    padding: 16px;
   }
 
   .grafico-card {
-    padding: 16px;
+    padding: 0;
+  }
+
+  .grafico-barras {
+    margin: 12px;
+    padding: 15px 8px;
   }
 
   .grafico-circular-contenido {
     flex-direction: column;
-    padding: 15px 0;
+    gap: 22px;
+    margin: 12px;
+    padding: 15px;
   }
 
   .grafico-leyenda {
     width: 100%;
   }
 
-  .grafico-barras {
-    gap: 8px;
-    padding-left: 2px;
-    padding-right: 2px;
+  .detalle-veterinarios {
+    padding: 17px;
   }
 
-  .barra-nombre {
-    font-size: 10px;
+  .detalle-header {
+    align-items: stretch;
+    flex-direction: column;
+    margin: -17px -17px 0;
+    padding: 16px;
   }
 
-  .barra-valor {
-    font-size: 11px;
+  .selector-veterinario {
+    width: 100%;
   }
 
-  .tabla-header {
-    padding: 18px;
+  .perfil-veterinario {
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
   }
 
-
-/* ========================================
-   DETALLE POR VETERINARIO
-======================================== */
-
-.detalle-veterinarios {
-  margin-bottom: 28px;
-  background: #fff;
-  border: 1px solid #e7edf5;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 5px 18px rgba(30, 50, 80, 0.05);
-}
-
-/* ENCABEZADO AZUL */
-
-.detalle-header {
-  padding: 15px 22px;
-  background: linear-gradient(110deg, #123b68, #174d78);
-  color: #fff;
-}
-
-.detalle-header h2 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  font-size: 18px;
-  font-weight: 750;
-}
-
-.detalle-header h2 .material-icons {
-  font-size: 22px;
-  color: #fff;
-}
-
-.detalle-header p {
-  display: none;
-}
-
-/* GRID DE VETERINARIOS */
-
-.veterinarios-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  padding: 14px;
-}
-
-/* TARJETA */
-
-.veterinario-card {
-  min-width: 0;
-  padding: 13px;
-  border: 1px solid #e8edf5;
-  border-radius: 13px;
-  background: linear-gradient(145deg, #fff, #f8faff);
-  box-shadow: 0 3px 10px rgba(30, 50, 80, 0.05);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.veterinario-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 16px rgba(30, 50, 80, 0.10);
-}
-
-/* INFORMACION */
-
-.veterinario-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-/* AVATAR */
-
-.veterinario-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 55px;
-  height: 55px;
-  min-width: 55px;
-  border-radius: 50%;
-  color: #fff;
-  box-shadow: 0 3px 8px rgba(30, 50, 80, 0.12);
-}
-
-.veterinario-avatar .material-icons {
-  font-size: 30px;
-}
-
-/* DATOS */
-
-.veterinario-datos {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.veterinario-datos h3 {
-  margin: 0;
-  color: #263449;
-  font-size: 13px;
-  font-weight: 750;
-  overflow-wrap: anywhere;
-}
-
-.veterinario-datos span {
-  margin-top: 3px;
-  color: #8994a6;
-  font-size: 11px;
-}
-
-.veterinario-datos strong {
-  margin-top: 6px;
-  color: #172c50;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-/* BARRA DE PROGRESO */
-
-.veterinario-progreso {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.progreso-fondo {
-  flex: 1;
-  height: 9px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: #e5eaf5;
-}
-
-.progreso-valor {
-  height: 100%;
-  border-radius: 20px;
-  transition: width 0.5s ease;
-}
-
-.veterinario-progreso strong {
-  min-width: 42px;
-  color: #263449;
-  font-size: 12px;
-  font-weight: 700;
-  text-align: right;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 1100px) {
-  .veterinarios-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .perfil-rol {
+    justify-content: center;
   }
-}
 
-@media (max-width: 600px) {
-  .veterinarios-grid {
+  .estadisticas-veterinario {
     grid-template-columns: 1fr;
   }
-}
 
 }
