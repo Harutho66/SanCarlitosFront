@@ -33,6 +33,7 @@ export class AgendaDiaria implements OnInit {
     this.obtenerAgenda();
   }
 
+  // OBTENER AGENDA DIARIA
   obtenerAgenda(): void {
 
     if (this.cargando) {
@@ -57,9 +58,42 @@ export class AgendaDiaria implements OnInit {
       )
       .subscribe({
         next: respuesta => {
-          this.agenda = respuesta;
+
+          // FILTRAR SOLO VETERINARIOS CON CONSULTAS
+          const veterinariosDelDia =
+            (respuesta.veterinarios ?? []).filter(
+              (v: any) => v.atenciones?.length > 0
+            );
+
+          // CALCULAR TOTAL DE CONSULTAS
+          let totalConsultas = 0;
+          let importeTotal = 0;
+
+          veterinariosDelDia.forEach((v: any) => {
+
+            totalConsultas += v.atenciones.length;
+
+            importeTotal += Number(v.importeTotal) || 0;
+
+          });
+
+          // ACTUALIZAR AGENDA
+          this.agenda = {
+            ...respuesta,
+
+            veterinarios: veterinariosDelDia,
+
+            cantidadVeterinarios: veterinariosDelDia.length,
+
+            totalConsultas: totalConsultas,
+
+            importeTotalConsultas: importeTotal
+          };
+
         },
+
         error: error => {
+
           console.error('Error al obtener agenda:', error);
 
           this.mensajeError =
@@ -69,9 +103,13 @@ export class AgendaDiaria implements OnInit {
       });
   }
 
+  // FORMATEAR FECHA
   private formatearFecha(fecha: Date): string {
+
     const anio = fecha.getFullYear();
+
     const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+
     const dia = String(fecha.getDate()).padStart(2, '0');
 
     return `${anio}-${mes}-${dia}`;
