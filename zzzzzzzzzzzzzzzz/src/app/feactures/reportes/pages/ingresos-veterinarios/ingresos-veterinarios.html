@@ -16,23 +16,25 @@
   <!-- FILTROS -->
   <section class="filtros">
 
-    <div class="campo">
+<div class="campo">
   <label>Fecha inicial</label>
+
   <input
     type="date"
     [(ngModel)]="inicio"
-    (input)="generarReporte()">
+    (change)="probarFecha('inicio')">
 </div>
 
 <div class="campo">
   <label>Fecha final</label>
+
   <input
     type="date"
     [(ngModel)]="fin"
-    (input)="generarReporte()">
+    (change)="probarFecha('fin')">
 </div>
 
-  </section>
+</section>
 
   <!-- ERROR -->
   <div class="mensaje-error" *ngIf="mensajeError">

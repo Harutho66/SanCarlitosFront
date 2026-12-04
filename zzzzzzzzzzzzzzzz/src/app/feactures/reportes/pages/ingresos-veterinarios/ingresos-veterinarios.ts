@@ -37,9 +37,18 @@ export class ReporteIngresos implements OnDestroy {
     private reporteServices: ReporteServices,
     private cdr: ChangeDetectorRef
   ) {}
+  
 
   // GENERAR REPORTE AUTOMÁTICAMENTE
   generarReporte(): void {
+
+console.log('GENERAR REPORTE EJECUTADO');
+
+
+
+  console.log('Inicio:', this.inicio);
+
+  console.log('Fin:', this.fin);
 
     if (!this.inicio || !this.fin) {
       return;
@@ -71,6 +80,8 @@ export class ReporteIngresos implements OnDestroy {
     this.veterinarioSeleccionado = null;
     this.veterinarioSeleccionadoIndex = -1;
 
+    console.log('ENVIANDO PETICIÓN AL BACKEND');
+
     this.solicitudReporte = this.reporteServices
       .obtenerIngresosVeterinarios(this.inicio, this.fin)
       .pipe(
@@ -80,20 +91,22 @@ export class ReporteIngresos implements OnDestroy {
       )
       .subscribe({
 
-        next: (respuesta) => {
+       next: (respuesta) => {
 
-          this.reporte = respuesta;
-          this.cdr.detectChanges();
+  console.log('RESPUESTA RECIBIDA DEL BACKEND');
 
-          // SELECCIONAR PRIMER VETERINARIO
-          if (respuesta.veterinarios.length > 0) {
-            this.seleccionarVeterinario(0);
-          } else {
-            this.veterinarioSeleccionado = null;
-            this.veterinarioSeleccionadoIndex = -1;
-          }
+  this.reporte = respuesta;
 
-        },
+  if (respuesta.veterinarios?.length > 0) {
+    this.seleccionarVeterinario(0);
+  }
+
+  this.cargando = false;
+
+  this.cdr.detectChanges();
+
+  console.log('VISTA ACTUALIZADA');
+},
 
         error: (error) => {
 
@@ -247,4 +260,19 @@ export class ReporteIngresos implements OnDestroy {
 
     return colores[indice % colores.length];
   }
+
+  
+
+  probarFecha(tipo: string): void {
+
+  console.log('Evento detectado:', tipo);
+
+  console.log('Fecha inicial:', this.inicio);
+
+  console.log('Fecha final:', this.fin);
+
+  console.log('Ejecutando consulta...');
+
+  this.generarReporte();
+}
 }
