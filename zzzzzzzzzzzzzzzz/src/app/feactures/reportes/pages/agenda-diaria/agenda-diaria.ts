@@ -1,6 +1,14 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  inject
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+
 import {
   Subject,
   switchMap,
@@ -25,6 +33,9 @@ import { ReporteServices } from '../../services/reporte-services';
 })
 export class AgendaDiaria implements OnInit, OnDestroy {
 
+  // INYECCIÓN DE DEPENDENCIAS
+  private reporteServices = inject(ReporteServices);
+
   agenda: any = null;
 
   fecha = '';
@@ -35,12 +46,9 @@ export class AgendaDiaria implements OnInit, OnDestroy {
   private fechaSeleccionada$ = new Subject<string>();
   private destruir$ = new Subject<void>();
 
-  constructor(
-    private reporteServices: ReporteServices
-  ) {}
-
   ngOnInit(): void {
 
+    // ESTABLECER FECHA ACTUAL
     this.fecha = this.formatearFecha(new Date());
 
     this.fechaSeleccionada$
@@ -56,6 +64,7 @@ export class AgendaDiaria implements OnInit, OnDestroy {
           this.reporteServices
             .obtenerAgendaDiaria(fecha)
             .pipe(
+
               catchError(error => {
 
                 console.error(
@@ -119,7 +128,7 @@ export class AgendaDiaria implements OnInit, OnDestroy {
 
       });
 
-    // CARGAR AGENDA INICIAL
+    // CARGAR AGENDA INICIAL AUTOMÁTICAMENTE
     this.obtenerAgenda();
   }
 

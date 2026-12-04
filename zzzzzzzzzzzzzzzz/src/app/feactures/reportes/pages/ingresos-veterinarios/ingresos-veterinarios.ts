@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
+import {ChangeDetectorRef,Component,OnDestroy,inject } from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize, Subscription } from 'rxjs';
@@ -18,6 +19,10 @@ import { ReporteIngresosModel } from '../../models/reporte-ingresos.model';
 })
 export class ReporteIngresos implements OnDestroy {
 
+  // INYECCIÓN DE DEPENDENCIAS CON inject()
+  private reporteServices = inject(ReporteServices);
+  private cdr = inject(ChangeDetectorRef);
+
   reporte: ReporteIngresosModel | null = null;
 
   inicio = '';
@@ -33,22 +38,13 @@ export class ReporteIngresos implements OnDestroy {
 
   private solicitudReporte?: Subscription;
 
-  constructor(
-    private reporteServices: ReporteServices,
-    private cdr: ChangeDetectorRef
-  ) {}
-  
-
   // GENERAR REPORTE AUTOMÁTICAMENTE
   generarReporte(): void {
 
-console.log('GENERAR REPORTE EJECUTADO');
+    console.log('GENERAR REPORTE EJECUTADO');
 
-
-
-  console.log('Inicio:', this.inicio);
-
-  console.log('Fin:', this.fin);
+    console.log('Inicio:', this.inicio);
+    console.log('Fin:', this.fin);
 
     if (!this.inicio || !this.fin) {
       return;
@@ -91,22 +87,22 @@ console.log('GENERAR REPORTE EJECUTADO');
       )
       .subscribe({
 
-       next: (respuesta) => {
+        next: (respuesta) => {
 
-  console.log('RESPUESTA RECIBIDA DEL BACKEND');
+          console.log('RESPUESTA RECIBIDA DEL BACKEND');
 
-  this.reporte = respuesta;
+          this.reporte = respuesta;
 
-  if (respuesta.veterinarios?.length > 0) {
-    this.seleccionarVeterinario(0);
-  }
+          if (respuesta.veterinarios?.length > 0) {
+            this.seleccionarVeterinario(0);
+          }
 
-  this.cargando = false;
+          this.cargando = false;
 
-  this.cdr.detectChanges();
+          this.cdr.detectChanges();
 
-  console.log('VISTA ACTUALIZADA');
-},
+          console.log('VISTA ACTUALIZADA');
+        },
 
         error: (error) => {
 
@@ -118,9 +114,7 @@ console.log('GENERAR REPORTE EJECUTADO');
           this.mensajeError =
             error.error?.mensaje ||
             'No se pudo generar el reporte de ingresos.';
-
         }
-
       });
   }
 
@@ -261,18 +255,13 @@ console.log('GENERAR REPORTE EJECUTADO');
     return colores[indice % colores.length];
   }
 
-  
-
   probarFecha(tipo: string): void {
 
-  console.log('Evento detectado:', tipo);
+    console.log('Evento detectado:', tipo);
+    console.log('Fecha inicial:', this.inicio);
+    console.log('Fecha final:', this.fin);
+    console.log('Ejecutando consulta...');
 
-  console.log('Fecha inicial:', this.inicio);
-
-  console.log('Fecha final:', this.fin);
-
-  console.log('Ejecutando consulta...');
-
-  this.generarReporte();
-}
+    this.generarReporte();
+  }
 }
