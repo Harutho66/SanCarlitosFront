@@ -17,20 +17,20 @@
   <section class="filtros">
 
     <div class="campo">
-      <label>Fecha inicial</label>
-      <input
-        type="date"
-        [(ngModel)]="inicio"
-        (ngModelChange)="generarReporte()">
-    </div>
+  <label>Fecha inicial</label>
+  <input
+    type="date"
+    [(ngModel)]="inicio"
+    (input)="generarReporte()">
+</div>
 
-    <div class="campo">
-      <label>Fecha final</label>
-      <input
-        type="date"
-        [(ngModel)]="fin"
-        (ngModelChange)="generarReporte()">
-    </div>
+<div class="campo">
+  <label>Fecha final</label>
+  <input
+    type="date"
+    [(ngModel)]="fin"
+    (input)="generarReporte()">
+</div>
 
   </section>
 

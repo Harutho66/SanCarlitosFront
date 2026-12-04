@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize, Subscription } from 'rxjs';
@@ -34,7 +34,8 @@ export class ReporteIngresos implements OnDestroy {
   private solicitudReporte?: Subscription;
 
   constructor(
-    private reporteServices: ReporteServices
+    private reporteServices: ReporteServices,
+    private cdr: ChangeDetectorRef
   ) {}
 
   // GENERAR REPORTE AUTOMÁTICAMENTE
@@ -82,6 +83,7 @@ export class ReporteIngresos implements OnDestroy {
         next: (respuesta) => {
 
           this.reporte = respuesta;
+          this.cdr.detectChanges();
 
           // SELECCIONAR PRIMER VETERINARIO
           if (respuesta.veterinarios.length > 0) {
