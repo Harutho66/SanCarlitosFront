@@ -1,23 +1,9 @@
 
-import {
-  Component,
-  OnInit,
-  OnDestroy,
-  inject
-} from '@angular/core';
-
+import { Component,OnInit,OnDestroy,ChangeDetectorRef,inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-import {
-  Subject,
-  switchMap,
-  catchError,
-  finalize,
-  of,
-  takeUntil,
-  tap
-} from 'rxjs';
+import { Subject,switchMap,catchError,finalize,of,takeUntil,tap } from 'rxjs';
 
 import { ReporteServices } from '../../services/reporte-services';
 
@@ -35,6 +21,7 @@ export class AgendaDiaria implements OnInit, OnDestroy {
 
   // INYECCIÓN DE DEPENDENCIAS
   private reporteServices = inject(ReporteServices);
+  private cdr = inject(ChangeDetectorRef);
 
   agenda: any = null;
 
@@ -81,6 +68,7 @@ export class AgendaDiaria implements OnInit, OnDestroy {
 
               finalize(() => {
                 this.cargando = false;
+                this.cdr.detectChanges();
               })
             )
         ),
@@ -92,6 +80,7 @@ export class AgendaDiaria implements OnInit, OnDestroy {
 
         if (!respuesta) {
           this.agenda = null;
+          this.cdr.detectChanges();
           return;
         }
 
@@ -126,6 +115,11 @@ export class AgendaDiaria implements OnInit, OnDestroy {
           importeTotalConsultas: importeTotal
         };
 
+        // FORZAR ACTUALIZACIÓN DE LA VISTA
+        this.cdr.detectChanges();
+
+        console.log('AGENDA: VISTA ACTUALIZADA');
+
       });
 
     // CARGAR AGENDA INICIAL AUTOMÁTICAMENTE
@@ -138,6 +132,7 @@ export class AgendaDiaria implements OnInit, OnDestroy {
     if (!this.fecha) {
       this.mensajeError = 'Debe seleccionar una fecha.';
       this.agenda = null;
+      this.cdr.detectChanges();
       return;
     }
 
